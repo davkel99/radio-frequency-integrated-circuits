@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Radio-Frequency Integrated Circuits – Transceivers</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-3bb3caf0b958c5be0bbd85ee16d9678b.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Transceivers</h1>
+  <p class="subtitle">Radio-Frequency Integrated Circuits</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="sec-trx" class="title-slide slide level1 center" data-number="3">
+<h1><span class="header-section-number">3</span> Transceivers</h1>
+<div class="hidden">
+
+</div>
+</section>
+<section id="sec-trx-direct-conversion" class="title-slide slide level2 center" data-number="3.1">
+<h2><span class="header-section-number">3.1</span> Direct-Conversion Transceiver</h2>
+<aside class="notes">
+<p>Nowadays, the various small-signal RF functions for receive and transmit are integrated into so-called transceivers (TRX). A TRX is a device that can both transmit and receive signals, and is usually called an “RFIC”. While high monolithic integration is certainly the norm for radio-frequency devices intended for standards like Bluetooth, Wi-Fi, cellular, etc., it is increasingly used also for mm-wave frequencies for applications like automotive radar and 5G cellular.</p>
+<p>Typically, TRX include components like amplifiers, mixers, filters, oscillators, and phase-locked loops. When digital interfaces are used for the baseband I/Q data, also functions like analog-to-digital conversion (ADC) and digital-to-analog conversion (DAC) are integrated together with digital signal processing (DSP) blocks and potentially high-speed interfaces (because for wide bandwidths the I/Q sample rate can get quite high).</p>
+<p>In these notes we will focus on the RF part of the TRX, which is responsible for the upconversion of baseband or intermediate frequency (IF) signals to the desired transmit frequency during transmission, and the downconversion of received signals from the carrier frequency to baseband or IF during reception. For filters, low-frequency amplifiers, ADCs, DACs, and DSP blocks we refer to related courses and literature, for example <a href="https://iic-jku.github.io/analog-circuit-design/aicd.html">our analog circuit design course</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Direct-Conversion Transceiver</h3>
+<ul>
+<li>Pulse shaping of the baseband signal (mostly digital)</li>
+<li>Up-/downconversion to/from the carrier frequency</li>
+<li>Contain the TX signal in a small bandwidth; single out the wanted RX signal with adequate SNR</li>
+<li>Adapt gain (and linearity) to the RX signal and TX output power</li>
+<li>Generate the LO with low phase noise</li>
+</ul>
+<aside class="notes">
+<p>The following typical functions have to be performed by a TRX:</p>
+<ul>
+<li>Pulse-shaping filtering of the baseband signal (which can be implemented in analog or, in most cases, digital form).</li>
+<li>Modulating the baseband signal onto a carrier frequency (upconversion) in the TX or downconversion in the RX.</li>
+<li>Contain the RF signal in a small bandwidth (TX), or single out the wanted signal in the RX with adequate signal to noise ratio (SNR).</li>
+<li>Adapt gain (and linearity) to the signal strength in the RX, and to the output power in the TX.</li>
+<li>Generate the carrier frequency (local oscillator, LO) with low phase noise.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Direct-Conversion Transceiver</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-block-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-block"><p class="caption">
+Figure&nbsp;23: Block diagram of a typical transceiver (TRX) showing the main functional blocks of RX and TX.
+</p><aside class="notes">
+<p>The dominant architecture for the TRX is the so-called <strong>direct-conversion</strong> or <strong>zero-IF</strong> architecture, where the up- and downconversion are performed in a single step <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>. This is in contrast to super-heterodyne architectures, where the signal is first converted to an intermediate frequency (IF) before being converted to baseband. The direct-conversion architecture has the advantage of reduced complexity and cost, as it requires fewer components and less filtering. However, it also has some disadvantages, such as increased susceptibility to dc offsets and I/Q imbalance. A typical TRX block diagram is shown in <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a>.</p>
+Block diagram of a typical transceiver (TRX) showing the main functional blocks of RX and TX. The modem provides the digital baseband processing and interfaces to the rest of the system. For implementation options of the RF front-end, see <a href="#/sec-trx-duplexing" class="quarto-xref">Section&nbsp;3.5</a>.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section id="sec-trx-mod-demod" class="title-slide slide level2 center" data-number="3.2">
+<h2><span class="header-section-number">3.2</span> Modulation and Demodulation</h2>
+<aside class="notes">
+<p>As can be seen in <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a>, this generic architecture can be adapted in various ways. Generally, the amplifier gains are adjustable to adapt to different signal levels. If adaptive channel bandwidths are to be supported, the corner frequencies of the low-pass filters (LPF) can be adjusted, as well as (optionally) the sampling rate of the ADCs and DACs. The local oscillator (LO) frequency is generated by a phase-locked loop (PLL) synthesizer, which can be tuned to the desired carrier frequency. In case of frequency-division duplex (FDD) operation, two PLLs are used to generate the TX and RX LO frequencies, which are separated by the duplex distance <span class="math inline">\(f_\mathrm{dpx}\)</span>. In time-division duplex (TDD) operation, a single PLL is sufficient, supplying the LO signal to both RX and TX.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Modem">modem</a> (short for modulator-demodulator) that is shown in <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a> is responsible for the digital baseband processing, including functions like channel coding/decoding, modulation/demodulation, equalization, error correction, encryption/decryption, and framing/timing. The modem is usually implemented as a digital System-on-Chip (SoC) consisting of (multiple) CPUs, DSPs, and fixed-function blocks for time-critical processing. For an in-depth discussion we recommend <span class="citation" data-cites="Sklar_Digital_Communications">(<a href="#/references" role="doc-biblioref" onclick="">Sklar and Harris 2020</a>)</span> or <span class="citation" data-cites="Molisch_Wireless_Communications">(<a href="#/references" role="doc-biblioref" onclick="">Molisch 2022</a>)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+<p><span class="math display">\[
+\tilde{s}_\mathrm{BB}(t) = s_\mathrm{I}(t) + j \cdot s_\mathrm{Q}(t).
+\]</span></p>
+<p><span class="math display">\[
+\tilde{s}_\mathrm{RF}(t) = \tilde{s}_\mathrm{BB}(t) \cdot e^{j \omega_\mathrm{c} t} = [s_\mathrm{I}(t) + j \cdot s_\mathrm{Q}(t)] \cdot [\cos(\omega_\mathrm{c} t) + j \cdot \sin(\omega_\mathrm{c} t)].
+\]</span></p>
+<aside class="notes">
+<p>Modulation is the process of varying a carrier signal at frequency <span class="math inline">\(f_\mathrm{c}\)</span> in order to transmit information. The complex baseband signal (after converting the real-valued in-phase and quadrature signals <span class="math inline">\(s_\mathrm{I}\)</span> and <span class="math inline">\(s_\mathrm{Q}\)</span>, respectively, to analog and applying pulse-shaping filtering) is represented as (<span class="math inline">\(\tilde{s}_\mathrm{BB} \in \mathbb{C}\)</span>; <span class="math inline">\(s_\mathrm{I}, s_\mathrm{Q} \in \mathbb{R}\)</span>) <span class="citation" data-cites="Martin.2004">(<a href="#/references" role="doc-biblioref" onclick="">Martin 2004</a>)</span>:</p>
+<p>We want to shift this signal to the carrier frequency <span class="math inline">\(f_\mathrm{c}\)</span> to create the modulated RF signal <span class="math inline">\(\tilde{s}_\mathrm{RF} \in \mathbb{C}\)</span>, which can be done by multiplying with a complex exponential (<span class="math inline">\(e^{j \omega_\mathrm{c} t}\)</span>, with <span class="math inline">\(\omega_\mathrm{c} = 2 \pi f_\mathrm{c}\)</span>):</p>
+<p>The real-valued RF signal <span class="math inline">\(s_\mathrm{RF} \in \mathbb{R}\)</span> is obtained from <span class="math inline">\(\tilde{s}_\mathrm{RF}\)</span> by complex-conjugate symmetry</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+<p><span id="eq-modulation"><span class="math display">\[
+s_\mathrm{RF}(t) = \frac{1}{2} \left[ \tilde{s}_\mathrm{RF}(t) + \tilde{s}_\mathrm{RF}^*(t) \right] = s_\mathrm{I}(t) \cos(\omega_\mathrm{c} t) - s_\mathrm{Q}(t) \sin(\omega_\mathrm{c} t).
+\tag{27}\]</span></span></p>
+<aside class="notes">
+<p>The process formulated in <a href="#/eq-modulation" class="quarto-xref">Equation&nbsp;27</a> is done in hardware in the TX modulator, as shown in <a href="#/fig-tx-modulation" class="quarto-xref">Figure&nbsp;24</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-tx-modulation-output-1.svg" class="r-stretch quarto-figure-center" id="fig-tx-modulation"><p class="caption">
+Figure&nbsp;24: TX modulator.
+</p></section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+<p><span class="math display">\[
+\begin{split}
+s_\mathrm{RF}(t) &amp;= \frac{1}{2} \left[ A(t) \cdot e^{j \omega_\mathrm{c} t + j \varphi(t)} + A(t) \cdot e^{-j \omega_\mathrm{c} t -j \varphi(t)} \right]\\
+&amp;= A(t) \cdot \cos[ \omega_\mathrm{c} t + \varphi(t) ]
+\end{split}
+\]</span></p>
+<aside class="notes">
+<p>The RF signal generation according to <a href="#/eq-modulation" class="quarto-xref">Equation&nbsp;27</a> is called <strong>quadrature modulation</strong>. This is the modulation method used most often in modern (broadband) communication systems, as it allows one to transmit two independent signals (I and Q) in the same bandwidth. The I and Q signals are also called quadrature components, as they are 90° out of phase with each other.</p>
+<p>Alternatively, a modulation method called <strong>polar modulation</strong> can be used, where the amplitude and phase of the carrier are varied according to (again using the complex-conjugate symmetry to obtain a real-valued signal):</p>
+<p>This is done by converting the baseband I and Q signals (<span class="math inline">\(s_\mathrm{I}\)</span> and <span class="math inline">\(s_\mathrm{Q}\)</span>) to polar coordinates with</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+<p><span class="math display">\[
+A(t) = \sqrt{s_\mathrm{I}^2(t) + s_\mathrm{Q}^2(t)}, \quad \varphi(t) = \tan^{-1} \left[ \frac{s_\mathrm{Q}(t)}{s_\mathrm{I}(t)} \right].
+\]</span></p>
+<aside class="notes">
+<p>As the mathematical operations required for the Cartesian to polar transformation are quite nonlinear, the <span class="math inline">\(A(t)\)</span> and <span class="math inline">\(\varphi(t)\)</span> signals are wideband. While fairly complex to implement, polar modulation can have an efficiency advantage in the TX circuits, as the signal loss associated with quadrature combination can be avoided <span class="citation" data-cites="Fulde.2017">(<a href="#/references" role="doc-biblioref" onclick="">Fulde et al. 2017</a>)</span>.</p>
+<p>For narrowband wireless standards the use of polar modulation can be quite efficient, as for example Bluetooth, where basically all transmitters are realized as polar modulators.</p>
+<p>In the RX, the received RF signal is downconverted to baseband by the inverse process of <a href="#/fig-tx-modulation" class="quarto-xref">Figure&nbsp;24</a>, shown in <a href="#/fig-rx-demodulation" class="quarto-xref">Figure&nbsp;25</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-rx-demodulation-output-1.svg" class="r-stretch quarto-figure-center" id="fig-rx-demodulation"><p class="caption">
+Figure&nbsp;25: RX demodulator.
+</p></section>
+<section class="slide level3 unnumbered">
+<h3>Modulation and Demodulation</h3>
+<p><span id="eq-demodulation"><span class="math display">\[
+\begin{split}
+\tilde{s}_\mathrm{BB}(t) &amp;= s_\mathrm{RF}(t) \cdot e^{-j \omega_\mathrm{c} t}\\
+&amp;= s_\mathrm{RF}(t) \cdot [\cos(\omega_\mathrm{c} t) - j \cdot \sin(\omega_\mathrm{c} t)]\\
+&amp;\overset{\text{LPF}}{=} \frac{1}{2} \left[ s_\mathrm{I}(t) + j \cdot s_\mathrm{Q}(t) \right].
+\end{split}
+\tag{28}\]</span></span></p>
+<aside class="notes">
+<p>For demodulation we have to shift the RF signal down to baseband, which mathematically is done by multiplying with the negative complex carrier frequency <span class="math inline">\(e^{-j \omega_\mathrm{c} t}\)</span></p>
+<p>In hardware this is realized with two mixers, producing <span class="math inline">\(s_\mathrm{RF}(t) \cdot \cos(\omega_\mathrm{c}t)\)</span> in the I path and <span class="math inline">\(-s_\mathrm{RF}(t) \cdot \sin(\omega_\mathrm{c}t)\)</span> in the Q path. Each of these products contains, besides the wanted baseband term, a component at <span class="math inline">\(2 \omega_\mathrm{c}\)</span>, which is why <a href="#/eq-demodulation" class="quarto-xref">Equation&nbsp;28</a> only holds after the subsequent low-pass filter (indicated by the “LPF” above the equal sign). The factor of one-half that the recovered baseband signals carry is of no consequence, as it is simply absorbed by the RX gain.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section id="filtering" class="title-slide slide level2 center" data-number="3.3">
+<h2><span class="header-section-number">3.3</span> Filtering</h2>
+
+</section>
+<section class="slide level3 unnumbered">
+<h3>Filtering</h3>
+<div id="cell-fig-filtering-rx" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-filtering-rx" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-filtering-rx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="trx_files/figure-revealjs/fig-filtering-rx-output-1.png" width="569" height="566">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-filtering-rx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26: Filtering of wanted channel amid strong unwanted blockers.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Filtering is an essential function in both TX and RX. In the TX, filtering is used to limit the bandwidth of the transmitted signal to the allocated channel bandwidth, and to suppress out-of-band emissions. In the RX, filtering is used to select the wanted signal from a crowded spectrum, and to suppress unwanted signals (blockers) that can cause interference or desensitization of the RX.</p>
+<p>A typical example of filtering in the RX is shown in <a href="#/fig-filtering-rx" class="quarto-xref">Figure&nbsp;26</a>, where a bandpass filter is used to attenuate strong unwanted blockers while only slightly attenuating the wanted signal.</p>
+Filtering of wanted channel amid strong unwanted blockers. An exemplary RX scenario around 900 MHz is shown: The strong blockers (top figure) are attenuated by an RF bandpass filter (bottom figure) with a bandwidth of 20 MHz, achieving more than 40 dB rejection of the blockers while only slightly attenuating the wanted signal.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Filtering</h3>
+<p><span class="math display">\[
+Q = \frac{f_\mathrm{c}}{\Delta f}
+\]</span></p>
+<aside class="notes">
+<p>In any filter there exists a fundamental trade-off between selectivity (steepness of the filter skirts), bandwidth, and insertion loss. A very selective filter with steep skirts and large passband BW will have a high insertion loss. Conversely, a filter with low insertion loss will have a gentle roll-off and may not sufficiently suppress unwanted signals.</p>
+<p>A useful metric to quantify the performance of a filter is the quality factor <span class="math inline">\(Q\)</span>, defined as</p>
+<p>where <span class="math inline">\(f_\mathrm{c}\)</span> is the center frequency and <span class="math inline">\(\Delta f\)</span> is the <span class="math inline">\(-3\)</span> dB bandwidth of the filter. A high <span class="math inline">\(Q\)</span> indicates a narrow-band filter.</p>
+<p>The achievable <span class="math inline">\(Q\)</span> depends on the used filter technology. For example, on-chip <span class="math inline">\(LC\)</span> filters can achieve <span class="math inline">\(Q\)</span> values of around 10–20, while off-chip SAW or BAW/FBAR filters reach <span class="math inline">\(Q\)</span> values into the thousands, and a crystal filter can achieve <span class="math inline">\(Q\)</span> values of several tens of thousands.</p>
+<p>The choice of filter technology depends on the application requirements, such as frequency range, bandwidth, insertion loss, cost, and power handling. Generally speaking, the required filtering to single out the wanted signal in the RX spectrum and decrease the power of strong blockers to a tolerable level is one of the most critical design choices, and is usually distributed at different locations in the RX chain:</p>
+<ul>
+<li><strong>RF filters</strong> (between antenna and LNA) provide a first level of filtering, and are usually implemented as off-chip SAW or BAW/FBAR filters. They provide high <span class="math inline">\(Q\)</span> and good selectivity, but have a fixed center frequency and bandwidth. They are used to pass the wanted band of interest, and to attenuate strong out-of-band blockers.</li>
+<li><strong>IF filters</strong> (in case of a super-heterodyne receiver) provide additional filtering, and can be implemented as on-chip LC filters or off-chip SAW/BAW filters. They provide moderate <span class="math inline">\(Q\)</span> and selectivity, and can be tuned to some extent.</li>
+<li><strong>BB filters</strong> (after downconversion) provide the final level of filtering before entering the ADCs, and are usually implemented as on-chip active <span class="math inline">\(RC\)</span> filters. They provide channel selection, and can be easily adjusted to different bandwidths.</li>
+<li><strong>Digital filters</strong> (in the DSP block) provide the final level of filtering and signal processing, and can be implemented as FIR or IIR filters. They provide high flexibility and can be easily adapted to different standards and requirements. Digital filters show no variations, so they can be designed to be very selective.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Filtering</h3>
+<ul>
+<li><strong>RF filters</strong> (antenna to LNA): off-chip SAW or BAW/FBAR, high <span class="math inline">\(Q\)</span>, fixed; pass the band, attenuate out-of-band blockers</li>
+<li><strong>IF filters</strong> (super-heterodyne): on-chip <span class="math inline">\(LC\)</span> or off-chip SAW/BAW, moderate <span class="math inline">\(Q\)</span></li>
+<li><strong>BB filters</strong>: on-chip active <span class="math inline">\(RC\)</span>, channel selection, adjustable bandwidth</li>
+<li><strong>Digital filters</strong> (FIR/IIR): flexible, no variations, very selective</li>
+</ul>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Filtering</h3>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Filter Technologies Primer</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 19%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;"><span class="math inline">\(Q\)</span></th>
+<th style="text-align: left;">Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Active <span class="math inline">\(RC\)</span>, <span class="math inline">\(g_\mathrm{m}C\)</span> (on-chip)</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">Tunable baseband filters <span class="citation" data-cites="Schaumann_Analog_Filters Zverev_Filter_Synthesis">(<a href="#/references" role="doc-biblioref" onclick="">Schaumann et al. 2009</a>; <a href="#/references" role="doc-biblioref" onclick="">Zverev 1967</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Digital FIR/IIR</td>
+<td style="text-align: left;">n/a</td>
+<td style="text-align: left;">Programmable, no variations; power/area vs.&nbsp;performance</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(LC\)</span> on-chip / off-chip</td>
+<td style="text-align: left;">10–20 / 50–100</td>
+<td style="text-align: left;">Tunable via <span class="math inline">\(C\)</span> (easy) or <span class="math inline">\(L\)</span> (difficult)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ceramic (off-chip)</td>
+<td style="text-align: left;">up to hundreds</td>
+<td style="text-align: left;">Smaller and cheaper than SAW/BAW</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SAW, BAW/FBAR (off-chip)</td>
+<td style="text-align: left;">thousands</td>
+<td style="text-align: left;">Fixed; 1–2 filters per band</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Waveguide</td>
+<td style="text-align: left;">thousands</td>
+<td style="text-align: left;">Above 10 GHz; bulky, base stations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Crystal</td>
+<td style="text-align: left;">tens of thousands</td>
+<td style="text-align: left;">Bulky, expensive, up to tens of MHz</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Optical</td>
+<td style="text-align: left;">extremely high</td>
+<td style="text-align: left;">Requires electrical-optical conversion</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>It is important to note (because this dictates a lot of choices in RF design) that high-<span class="math inline">\(Q\)</span> filters are usually fixed-frequency and fixed-bandwidth. Only baseband and digital filters can be easily adjusted to different bandwidths!</p>
+<p><strong>Baseband filters (analog)</strong> are usually implemented as active <span class="math inline">\(RC\)</span> filters on-chip <span class="citation" data-cites="Schaumann_Analog_Filters Zverev_Filter_Synthesis">(<a href="#/references" role="doc-biblioref" onclick="">Schaumann et al. 2009</a>; <a href="#/references" role="doc-biblioref" onclick="">Zverev 1967</a>)</span>. They are very flexible and can have adjustable bandwidth by changing <span class="math inline">\(R\)</span> and/or <span class="math inline">\(C\)</span>. For medium/high frequencies <span class="math inline">\(g_\mathrm{m}C\)</span> filters can be used, which are also tunable by changing the transconductance <span class="math inline">\(g_\mathrm{m}\)</span> and/or <span class="math inline">\(C\)</span>. For even higher bandwidths, on-chip LC filters can be used, which have a limited <span class="math inline">\(Q\)</span> of around 10–20.</p>
+<p><strong>Baseband filters (digital)</strong> are implemented as <a href="https://en.wikipedia.org/wiki/Finite_impulse_response">FIR</a> or <a href="https://en.wikipedia.org/wiki/Infinite_impulse_response">IIR</a> filters. They can be made programmable and can be easily adapted to different requirements. Digital filters show no variations, so they can be designed to be very high performance. However, a trade-off between power consumption/area (number of bits and operations) and performance exists.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/Surface_acoustic_wave">Surface acoustic wave (SAW)</a></strong> and <strong><a href="https://en.wikipedia.org/wiki/Thin-film_bulk_acoustic_resonator">bulk acoustic wave (BAW/FBAR)</a></strong> filters are specialized off-chip components that can achieve high <span class="math inline">\(Q\)</span> into the thousands. They have a fixed center frequency and bandwidth. Usually 1–2 such filters are required per supported band of interest, which can drive up implementation cost and PCB area for RF front-ends that shall support many different frequency bands.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/Crystal_filter">Crystal filters</a></strong> can achieve very high <span class="math inline">\(Q\)</span> values of several tens of thousands, but are usually bulky and expensive and limited to an operating frequency of tens of MHz.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/LC_circuit">LC filters</a></strong> can be either implemented off-chip (using discrete components) or on-chip. Off-chip <span class="math inline">\(LC\)</span> filters can achieve higher <span class="math inline">\(Q\)</span> values than on-chip <span class="math inline">\(LC\)</span> filters, but are usually larger and more expensive. On-chip <span class="math inline">\(LC\)</span> filters are limited in <span class="math inline">\(Q\)</span> (around 10–20), but are very compact and can be integrated into the RFIC. Off-chip <span class="math inline">\(LC\)</span> filters can achieve <span class="math inline">\(Q\)</span> values of around 50–100, depending on the frequency and component quality. <span class="math inline">\(LC\)</span> filters can be made tunable by changing <span class="math inline">\(L\)</span> (difficult) and/or <span class="math inline">\(C\)</span> (easy).</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/Ceramic_resonator">Ceramic filters</a></strong> are another off-chip filter technology that can achieve moderate to high <span class="math inline">\(Q\)</span> values (up to several hundreds). They are usually smaller and less expensive than SAW or BAW/FBAR filters, but also have lower performance.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/Waveguide_filter">Waveguide filters</a></strong> are used at very high frequencies (above 10 GHz) and can achieve very high <span class="math inline">\(Q\)</span> values (up to several thousands). They are usually bulky and expensive, and are not commonly used in mobile applications, but rather in fixed installations like base stations or satellite communication.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/Optical_filter">Optical filters</a></strong> can have extremely high <span class="math inline">\(Q\)</span> values but are difficult to apply in electronic RF systems due to the need for optical components and the challenge of integrating them with electronic circuits, as well as the required electrical-optical signal conversion.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section id="direct-conversion-architecture" class="title-slide slide level2 center" data-number="3.4">
+<h2><span class="header-section-number">3.4</span> Direct-Conversion Architecture</h2>
+<aside class="notes">
+<p>Fundamentally, the choice of filter technology is a trade-off between performance, size, cost, power handling, and flexibility. In most cases, a combination of different filter technologies is used to achieve the desired performance.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Direct-Conversion Architecture</h3>
+<ul>
+<li>A single LO per RX/TX chain (shared in TDD)</li>
+<li>Minimum number of RF blocks: low cost and power</li>
+<li>Flexible, even wideband, with very good performance</li>
+<li>High integration level: almost everything on-chip</li>
+<li>De facto standard for cellular, Wi-Fi, and GNSS</li>
+</ul>
+<aside class="notes">
+<p>The transceiver architecture shown in <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a> is called the direct-conversion or zero-IF architecture, as the downconversion in the RX and upconversion in the TX are done in a single step. This architecture has several advantages:</p>
+<ul>
+<li>Per RX- and TX-chain a single LO is required (which can even be shared between RX and TX in TDD operation).</li>
+<li>There are a minimum number of RF blocks, which is good for cost and power consumption.</li>
+<li>This architecture is very flexible and can be easily adapted to different standards and requirements, even for wideband operation. It generally shows very good performance if the disadvantages can be overcome by good design.</li>
+<li>This architecture allows a high integration level, as basically all blocks can be implemented on-chip.</li>
+<li>Direct conversion is the de facto standard architecture for cellular, Wi-Fi, and GNSS (Bluetooth receivers typically use the low-IF architecture discussed below).</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Direct-Conversion Architecture</h3>
+<ul>
+<li>LO-RF coupling: self-mixing and RX desensitization, TX LO leakage</li>
+<li>Low IIP2: desensitization by AM blockers <span class="citation" data-cites="Gebhard.2019">(<a href="#/references" role="doc-biblioref" onclick="">Gebhard et al. 2019</a>)</span></li>
+<li>TX LO pulling (LO and RF at the same frequency)</li>
+<li>I/Q errors: constellation distortion, increased EVM</li>
+<li>dc offsets from LO self-mixing and IM2</li>
+<li>Flicker noise: TX close-in noise, RX noise figure</li>
+</ul>
+<aside class="notes">
+<p>However, the direct-conversion architecture also has some serious disadvantages:</p>
+<ul>
+<li>LO-RF coupling can cause self-mixing and desensitization of the RX, as well as LO leakage in the TX. This is an issue because the LO frequency is the same as the RF carrier frequency.</li>
+<li>Even-order distortion (characterized by a low IIP2) causes sensitivity degradation due to strong amplitude-modulated blockers <span class="citation" data-cites="Gebhard.2019">(<a href="#/references" role="doc-biblioref" onclick="">Gebhard et al. 2019</a>)</span>.</li>
+<li>LO pulling can occur in the TX (as, again, LO and RF are at the same frequency).</li>
+<li>I/Q errors (amplitude and phase mismatch) of the <span class="math inline">\(I\)</span> and <span class="math inline">\(Q\)</span> paths can cause constellation distortion leading to increased error vector magnitude (EVM).</li>
+<li>Significant dc offsets can occur due to self-mixing of LO leakage or the even-order distortion products (IM2).</li>
+<li>Flicker noise (1/f noise) upconversion can cause increased TX noise close to the carrier, as well as increased RX noise figure.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section id="sec-trx-duplexing" class="title-slide slide level2 center" data-number="3.5">
+<h2><span class="header-section-number">3.5</span> Duplexing</h2>
+<aside class="notes">
+<p>Nowadays there exist good design techniques to mitigate these disadvantages. However, in some cases (for example very high linearity requirements, or very high frequencies) other architectures like low-IF or super-heterodyne may be preferable.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="frequency-division-duplex-fdd" class="slide level3" data-number="3.5.1">
+<h3><span class="header-section-number">3.5.1</span> Frequency-Division Duplex (FDD)</h3>
+<aside class="notes">
+<p>In the block diagram of <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a>, we have not yet considered how to share a single antenna between RX and TX. Essentially, there are two main methods to achieve this: <strong>frequency-division duplex (FDD)</strong> and <strong>time-division duplex (TDD)</strong>.</p>
+<p>A special case beyond FDD and TDD is <strong>full-duplex (FD)</strong>, where RX and TX operate <em>simultaneously</em> in the <em>same frequency band</em>. Full-duplex is technically challenging, as it requires very high isolation between RX and TX, which is difficult to achieve in practice. For some special applications, like radar, full-duplex operation is possible, but for most communication systems FDD or TDD is used.</p>
+<p>In FDD, the RX and TX operate at different frequencies, separated by a duplex distance <span class="math inline">\(f_\mathrm{dpx} = | f_\mathrm{RX} - f_\mathrm{TX} |\)</span>. This allows simultaneous transmission and reception, which is beneficial for applications like voice communication where low latency is required. However, FDD requires two separate frequency bands, which can be a limitation in terms of spectrum availability. Additionally, FDD requires two PLLs to generate the RX and TX LO frequencies, which increases complexity and power consumption.</p>
+<p>The RF RX and TX paths are connected to the antenna via a duplexer filter, which is a three-port device that allows signals to pass between the antenna and the RX or TX path, while isolating the RX and TX paths from each other. A typical FDD TRX block diagram is shown in <a href="#/fig-trx-fdd" class="quarto-xref">Figure&nbsp;27</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Frequency-Division Duplex (FDD)</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-fdd-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-fdd"><p class="caption">
+Figure&nbsp;27: Block diagram of an FDD RF front-end.
+</p></section>
+<section class="slide level3 unnumbered">
+<h3>Frequency-Division Duplex (FDD)</h3>
+<ul>
+<li>RX and TX can operate simultaneously, which is beneficial for low-latency applications.</li>
+<li>There is no need for fast switching between RX and TX, which simplifies the timing control.</li>
+<li>FDD allows relaxed synchronization requirements between RX and TX and different users.</li>
+</ul>
+<aside class="notes">
+<p>Advantages of FDD:</p>
+<p>Disadvantages of FDD:</p>
+<ul>
+<li>Duplexer filters are costly components with significant insertion loss depending on filtering requirements.</li>
+<li>It requires two separate frequency bands, which can be a limitation in terms of spectrum availability and MIMO channel estimation.</li>
+<li>The strong TX leakage via the duplexer filter into the RX path causes severe desensitization of the RX, which requires high linearity and good filtering (50 dB to 60 dB).</li>
+<li>The RX and TX chains (including their PLLs) are operating simultaneously, which increases power consumption and can cause interference between the RX and TX paths (e.g., LO pulling).</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Frequency-Division Duplex (FDD)</h3>
+<ul>
+<li>Duplexers are costly and add insertion loss</li>
+<li>Two separate frequency bands needed (spectrum, MIMO channel estimation)</li>
+<li>TX leakage desensitizes the RX: high linearity and 50 dB to 60 dB filtering needed</li>
+<li>RX and TX run simultaneously: higher power, RX/TX interference (LO pulling)</li>
+</ul>
+</section>
+<section id="time-division-duplex-tdd" class="slide level3" data-number="3.5.2">
+<h3><span class="header-section-number">3.5.2</span> Time-Division Duplex (TDD)</h3>
+<aside class="notes">
+<p>In TDD, the RX and TX share the same frequency band but operate at different times. This allows for more efficient use of the available spectrum, as the same channel frequency can be used for both transmission and reception. TDD is particularly well-suited for applications with asymmetric traffic patterns, where the data rate in one direction is significantly higher than in the other. However, TDD requires precise timing control to avoid interference between RX and TX periods, which can increase complexity.</p>
+<p>In TDD, a single PLL can be used to generate the LO frequency for both RX and TX, which reduces complexity and power consumption. The RX and TX RF paths are connected to the antenna via a switch, which alternates between connecting the antenna to the RX path and the TX path. A typical TDD TRX block diagram is shown in <a href="#/fig-trx-tdd" class="quarto-xref">Figure&nbsp;28</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Time-Division Duplex (TDD)</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-tdd-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-tdd"><p class="caption">
+Figure&nbsp;28: Block diagram of a TDD RF front-end.
+</p></section>
+<section class="slide level3 unnumbered">
+<h3>Time-Division Duplex (TDD)</h3>
+<ul>
+<li>More efficient use of the available spectrum, as the same frequency can be used for both RX and TX.</li>
+<li>A single PLL can be used for both RX and TX, which reduces complexity and power consumption.</li>
+<li>No duplexer is required (just a single band filter), which reduces cost and insertion loss.</li>
+<li>No RX blocking by own TX, which relaxes linearity and filtering requirements.</li>
+<li>MIMO is easier to implement, as all antennas can operate in the same frequency band.</li>
+</ul>
+<aside class="notes">
+<p>Advantages of TDD:</p>
+<p>Disadvantages of TDD:</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Time-Division Duplex (TDD)</h3>
+<ul>
+<li>RX and TX cannot operate simultaneously, which can be a limitation for low-latency applications.</li>
+<li>TDD requires precise timing control to avoid interference between RX and TX periods, which can increase complexity.</li>
+<li>Synchronization between RX and TX and different users is required, which can be challenging in some scenarios.</li>
+</ul>
+</section>
+<section id="comparison-of-fdd-and-tdd" class="slide level3" data-number="3.5.3">
+<h3><span class="header-section-number">3.5.3</span> Comparison of FDD and TDD</h3>
+<div id="tbl-duplexing-standards" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-duplexing-standards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Comparison of duplexing methods used by major wireless standards
+</figcaption>
+<div aria-describedby="tbl-duplexing-standards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Wireless Standard</th>
+<th style="text-align: left;">Duplexing Method</th>
+<th style="text-align: left;">Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">GSM (2G)</td>
+<td style="text-align: left;">FDD &amp; TDMA</td>
+<td style="text-align: left;">TX and RX operate at different frequencies (FDD) and different times (TDMA)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UMTS (3G)</td>
+<td style="text-align: left;">FDD</td>
+<td style="text-align: left;">Traditional cellular standard using paired spectrum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LTE (4G)</td>
+<td style="text-align: left;">FDD/TDD</td>
+<td style="text-align: left;">FDD is used mostly &lt;2.7 GHz, TDD is used &gt;2.3 GHz</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5G NR</td>
+<td style="text-align: left;">FDD/TDD</td>
+<td style="text-align: left;">FDD is used mostly &lt;2.7 GHz, TDD is used &gt;2.3 GHz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wi-Fi (802.11)</td>
+<td style="text-align: left;">TDD</td>
+<td style="text-align: left;">Unlicensed spectrum operation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bluetooth</td>
+<td style="text-align: left;">TDD</td>
+<td style="text-align: left;">Short-range personal area network</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zigbee</td>
+<td style="text-align: left;">TDD</td>
+<td style="text-align: left;">Low-power IoT applications</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<aside class="notes">
+<p>Below is a summary of important wireless standards and their duplexing method as shown in <a href="#/tbl-duplexing-standards" class="quarto-xref">Table&nbsp;4</a>.</p>
+<p>As you can see in <a href="#/tbl-duplexing-standards" class="quarto-xref">Table&nbsp;4</a>, there is a tendency to use FDD for lower frequencies and long communication distances, while TDD is preferred for higher frequencies and shorter distances.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="full-duplex-fd" class="slide level3" data-number="3.5.4">
+<h3><span class="header-section-number">3.5.4</span> Full Duplex (FD)</h3>
+<aside class="notes">
+<p>In case of FD, neither a duplexer nor a switch can be used in the RF front-end. One popular method (which also helps to increase the RX-TX isolation) is to use two antennas, as shown in <a href="#/fig-trx-fd-dualantenna" class="quarto-xref">Figure&nbsp;29</a>. The TX antenna is used to transmit the signal, while the RX antenna is used to receive the signal. The two antennas are placed in such a way that they are isolated from each other, which helps to reduce the interference between the RX and TX paths. Also polarization diversity can be used to further increase the isolation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Full Duplex (FD)</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-fd-dualantenna-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-fd-dualantenna"><p class="caption">
+Figure&nbsp;29: Block diagram of an in-band full-duplex (FD) RF front-end using two separate antennas for RX and TX, which operate simultaneously at the same frequency.
+</p></section>
+<section class="slide level3 unnumbered">
+<h3>Full Duplex (FD)</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-fd-circulator-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-fd-circulator"><p class="caption">
+Figure&nbsp;30: Block diagram of an in-band full-duplex (FD) RF front-end using a single antenna and a circulator.
+</p><aside class="notes">
+<p>Another method to achieve FD operation is to use a circulator, which is a three-port device that allows signals to flow in one direction while isolating the other two ports. The circulator can be used to connect the RX and TX paths to the same antenna, while providing isolation between them. A typical FD TRX block diagram using a circulator is shown in <a href="#/fig-trx-fd-circulator" class="quarto-xref">Figure&nbsp;30</a>.</p>
+Block diagram of an in-band full-duplex (FD) RF front-end using a single antenna and a circulator. The circulator routes TX to the antenna and the antenna to RX, while isolating the TX from the RX port.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Full Duplex (FD)</h3>
+<p>Numbering the ports of the circulator in <a href="#/fig-trx-fd-circulator" class="quarto-xref">Figure&nbsp;30</a> as TX = 1, antenna = 2, and RX = 3, an ideal circulator is described by the S-parameter matrix <span id="eq-trx-circulator-sparam"><span class="math display">\[
+\mathbf{S}_\mathrm{circ} = \begin{bmatrix} S_{11} &amp; S_{12} &amp; S_{13} \\ S_{21} &amp; S_{22} &amp; S_{23} \\ S_{31} &amp; S_{32} &amp; S_{33} \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}.
+\tag{29}\]</span></span></p>
+<aside class="notes">
+<p>All ports are perfectly matched (<span class="math inline">\(S_{ii} = 0\)</span>), power entering at port 1 (TX) leaves completely at port 2 (antenna) (<span class="math inline">\(S_{21} = 1\)</span>), power from the antenna goes completely to port 3 (RX) (<span class="math inline">\(S_{32} = 1\)</span>), and power entering the RX port is passed on to the TX port (<span class="math inline">\(S_{13} = 1\)</span>).</p>
+<p>The TX-to-RX path is perfectly isolated (<span class="math inline">\(S_{31} = 0\)</span>).</p>
+<p>Since <span class="math inline">\(\mathbf{S}_\mathrm{circ} \neq \mathbf{S}_\mathrm{circ}^T\)</span>, the circulator is a <strong>non-reciprocal</strong> device (realized, e.g., with magnetically biased ferrites); since <span class="math inline">\(\mathbf{S}_\mathrm{circ}^H \mathbf{S}_\mathrm{circ} = \mathbf{I}\)</span>, it is lossless.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Full Duplex (FD)</h3>
+<p>An ideal isolator has the S-parameter matrix <span id="eq-trx-isolator-sparam"><span class="math display">\[
+\mathbf{S}_\mathrm{iso} = \begin{bmatrix} S_{11} &amp; S_{12} \\ S_{21} &amp; S_{22} \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 \\ 1 &amp; 0 \end{bmatrix},
+\tag{30}\]</span></span> i.e., both ports are matched, the forward transmission is lossless (<span class="math inline">\(S_{21} = 1\)</span>), and the reverse transmission is completely suppressed (<span class="math inline">\(S_{12} = 0\)</span>).</p>
+<aside class="notes">
+<p>Terminating one port of a circulator with a matched load turns it into a two-port <strong>isolator</strong>, which passes signals in the forward direction only.</p>
+<p>Note that the isolator is no longer lossless: the power entering at port 2 is dissipated in the internal termination.</p>
+<p>Real circulators and isolators show insertion loss, finite return loss, and finite isolation, so that <span class="math inline">\(|S_{21}| &lt; 1\)</span> and <span class="math inline">\(S_{ii}, S_{12} \neq 0\)</span>.</p>
+<p>Regardless of whether two antennas or a circulator are used, the isolation between the TX and RX paths is always finite (typically only in the range of 15 dB to 20 dB for a circulator). As a consequence, a large fraction of the own (and strong) TX signal leaks directly into the sensitive RX port. Practical FD systems therefore require additional <strong>self-interference cancellation</strong> (also called leakage cancellation), performed in the RF/analog and/or digital domain, to suppress this residual TX leakage below the RX noise floor <span class="citation" data-cites="Sadjina.2020">(<a href="#/references" role="doc-biblioref" onclick="">Sadjina et al. 2020</a>)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section id="specialty-architectures" class="title-slide slide level2 center" data-number="3.6">
+<h2><span class="header-section-number">3.6</span> Specialty Architectures</h2>
+
+</section>
+<section id="super-heterodyne-architecture" class="slide level3" data-number="3.6.1">
+<h3><span class="header-section-number">3.6.1</span> Super-Heterodyne Architecture</h3>
+<aside class="notes">
+<p>In some cases, other architectures may be preferred over the direct-conversion architecture. During the evolution of wireless communication, many different architectures have been proposed and used. However, only a few of them are still relevant today. A few examples are shown next.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Superheterodyne_receiver">super-heterodyne architecture</a> is a widely used approach in radio. It works by mixing the incoming/outgoing RF signal with an LO to produce an intermediate frequency (IF) signal. This IF signal is then amplified and processed, allowing for better selectivity and sensitivity compared to direct-conversion architectures. Super-heterodyne receivers and transmitters are known for their excellent performance in terms of image rejection and dynamic range, making them suitable for a variety of applications, including traditional analog TV and radio broadcasting. A simplified block diagram of a super-heterodyne transceiver is shown in <a href="#/fig-trx-superheterodyne" class="quarto-xref">Figure&nbsp;31</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Super-Heterodyne Architecture</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-superheterodyne-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-superheterodyne"><p class="caption">
+Figure&nbsp;31: Block diagram of a super-heterodyne transceiver (TRX) showing the main functional blocks of RX and TX.
+</p></section>
+<section id="low-if-architecture" class="slide level3" data-number="3.6.2">
+<h3><span class="header-section-number">3.6.2</span> Low-IF Architecture</h3>
+<aside class="notes">
+<p>When you compare <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a> with <a href="#/fig-trx-superheterodyne" class="quarto-xref">Figure&nbsp;31</a>, you can immediately appreciate the increased complexity of the super-heterodyne architecture. It requires two PLLs to generate the RX and TX LO frequencies, as well as additional mixers, amplifiers, and filters for the IF stage. This increases cost, power consumption, and size. However, the super-heterodyne architecture can provide better performance in terms of selectivity and sensitivity, especially in challenging RF environments with strong blockers, as it allows distributed filtering at RF, IF, and baseband frequencies.</p>
+<p>One important aspect of super-heterodyne receivers is the choice of the intermediate frequency (IF). The IF should be high enough to allow for effective filtering and high <strong>image frequency</strong> rejection, but low enough to avoid excessive complexity and power consumption. Common IF frequencies range from a few MHz to several hundred MHz, depending on the application and frequency band.</p>
+<p>The image frequency is a spurious frequency that can interfere with the desired signal, and is located at <span class="math inline">\(f_\mathrm{image} = f_\mathrm{RF} \pm 2 f_\mathrm{IF}\)</span> (the sign depends on the selection of high-side or low-side mixing, which is an important design choice in superhets). To suppress the image frequency, an image-reject filter is either placed before (RX) or after (TX) the mixer. The design of this filter is critical, as it must provide sufficient attenuation of the image frequency while maintaining low insertion loss for the desired signal.</p>
+<p>An alternative to image filtering is the use of active image rejection techniques, such as the <strong>Hartley</strong> or <strong>Weaver</strong> architectures (see <a href="https://en.wikipedia.org/wiki/Image_response">image-reject mixer</a>) <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>. These techniques use additional mixers and phase shifters to cancel out the image frequency, allowing for improved performance without the need for a dedicated image-reject filter.</p>
+<p>To avoid some of the issues of direct-conversion architectures (like dc offsets and flicker noise), a low-IF architecture can be used. In a low-IF architecture (which is a kind of a super-heterodyne architecture), the RX and TX signals are mixed to a low intermediate frequency (typically a few MHz to tens of MHz) in the analog domain instead of directly to baseband (the final mixing to baseband is done digitally). This allows for easier filtering of dc offsets and flicker noise, while still maintaining the benefits of a single LO and reduced complexity compared to super-heterodyne architectures. A low-IF architecture is shown in <a href="#/fig-trx-lowif" class="quarto-xref">Figure&nbsp;32</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Low-IF Architecture</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-lowif-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-lowif"><p class="caption">
+Figure&nbsp;32: Block diagram of a low-IF transceiver (TRX) showing the main functional blocks of RX and TX.
+</p><aside class="notes">
+Block diagram of a low-IF transceiver (TRX) showing the main functional blocks of RX and TX. Note the usage of complex analog and digital baseband filters. Otherwise, the structure is similar to a zero-IF TRX as shown in <a href="#/fig-trx-block" class="quarto-xref">Figure&nbsp;23</a>.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="direct-modulated-oscillator-and-direct-detection-receiver-aka-super-simple-architecture" class="slide level3" data-number="3.6.3">
+<h3><span class="header-section-number">3.6.3</span> Direct-Modulated Oscillator and Direct-Detection Receiver (aka “Super Simple” Architecture)</h3>
+<aside class="notes">
+<p>The low-IF architecture is the de facto standard for Bluetooth receivers. Its advantage compared to direct-conversion vanishes for larger channel bandwidths, which is why it is not used for cellular or Wi-Fi (GSM receivers might be an exception).</p>
+<p>One noteworthy disadvantage of low-IF architectures is the required <span class="math inline">\(\ge 2\times\)</span> BW of the analog baseband filters and the ADCs/DACs compared to direct-conversion. This might cause increased power consumption in these blocks. Additionally, the low-IF architecture still requires careful design to mitigate issues like I/Q imbalance and LO leakage, although these issues are generally less severe than in direct-conversion architectures.</p>
+<p>For some applications with very low cost and low performance requirements, a super simple architecture can be used (for applications like a garage door opener). In this architecture, the RX and TX paths are stripped down to the bare minimum. A simple direct-detection receiver just uses an (optional) bandpass filter and a power detector, while a simple direct-modulated oscillator transmitter uses an oscillator and (optional) power amplifier. These simplified architectures are shown in <a href="#/fig-trx-supersimple" class="quarto-xref">Figure&nbsp;33</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Direct-Modulated Oscillator and Direct-Detection Receiver (aka “Super Simple” Architecture)</h3>
+
+<img data-src="trx_files/figure-revealjs/fig-trx-supersimple-output-1.svg" class="r-stretch quarto-figure-center" id="fig-trx-supersimple"><p class="caption">
+Figure&nbsp;33: Block diagram of a direct-modulated oscillator and direct-detection receiver (aka ‘Super Simple’) TX and RX with optional components.
+</p></section>
+
+<section id="iq-imbalance" class="title-slide slide level2 center" data-number="3.7">
+<h2><span class="header-section-number">3.7</span> I/Q Imbalance</h2>
+<aside class="notes">
+<p>Despite the reduced architecture, digital amplitude-shift-keying (ASK) or on-off-keying (OOK) can be used. If the receiver is able to discriminate between frequencies (e.g., by using two RF filters with a power detector each), also frequency-shift-keying (FSK) can be used.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<div id="cell-fig-trx-iq-constellation" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div id="fig-trx-iq-constellation" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-trx-iq-constellation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="trx_files/figure-revealjs/fig-trx-iq-constellation-output-1.png" width="476" height="450">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trx-iq-constellation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;34: QPSK constellation with I/Q imbalance, with exaggerated values and the I path as reference: an amplitude mismatch (<span class="math inline">\(\epsilon = \Delta A/A = 0.25\)</span>, orange crosses) scales Q against I and turns the square of the ideal symbols (blue circles) into a rectangle, while a phase mismatch (<span class="math inline">\(\Delta \varphi = 30°\)</span>, green crosses) shears it into a parallelogram.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>In direct-conversion and low-IF architectures, the I and Q paths are used to process the in-phase and quadrature components of the signal. Ideally, these paths should have identical gain and a 90° phase difference. However, in practice, there are always some mismatches between the I and Q paths, leading to <strong>I/Q imbalance</strong>. This imbalance can cause constellation distortion, leading to increased error vector magnitude (EVM) and degraded system performance.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<ul>
+<li><strong>Image rejection ratio (IRR)</strong>: The IRR is a measure of how well the receiver can reject the image frequency caused by I/Q imbalance. It is defined as the ratio of the power of the desired signal to the power of the image (unwanted) signal, typically expressed in dB. A higher IRR indicates better performance, with values above 30 dB to 40 dB generally considered acceptable for most applications.</li>
+</ul>
+<aside class="notes">
+<p>I/Q imbalance can be characterized by two parameters: amplitude mismatch (<span class="math inline">\(\Delta A\)</span>) and phase mismatch (<span class="math inline">\(\Delta \varphi\)</span>). Amplitude mismatch originates from the difference in gain between the I and Q paths, while phase mismatch refers to the deviation from the ideal 90° phase difference. The impact of I/Q imbalance on system performance depends on the modulation scheme used, with higher-order modulations being more sensitive to these impairments. <a href="#/fig-trx-iq-constellation" class="quarto-xref">Figure&nbsp;34</a> illustrates both effects on a QPSK constellation, with the I path as reference: an amplitude mismatch scales the Q component against the I component and turns the square into a rectangle, while a phase mismatch tilts the Q axis of the receiver and shears the square into a parallelogram. A common gain change or rotation of all symbols, which a single complex gain undoes, is not an imbalance.</p>
+<p>There are two ways to quantify I/Q imbalance:</p>
+<p>The IRR can be calculated from the relative amplitude mismatch <span class="math inline">\(\epsilon = \Delta A/A\)</span> and the phase mismatch <span class="math inline">\(\Delta \varphi\)</span> (in radians) as <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span></p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<p><span id="eq-irr-definition"><span class="math display">\[
+\begin{split}
+\text{IRR} &amp;= \frac{1 + (1 + \epsilon)^2 + 2 (1 + \epsilon) \cos(\Delta \varphi)}{1 + (1 + \epsilon)^2 - 2 (1 + \epsilon) \cos(\Delta \varphi)}\\
+&amp;\approx \frac{4}{\epsilon^2 + (\Delta \varphi)^2},
+\end{split}
+\tag{31}\]</span></span></p>
+<aside class="notes">
+<p>where the approximation on the right holds for small amplitude and phase errors. The IRR in dB is given by</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<p><span class="math display">\[
+\text{IRR}|_\mathrm{dB} = 10 \cdot \log_{10}(\text{IRR}).
+\]</span></p>
+<aside class="notes">
+<p>For example, an amplitude mismatch of 1% (<span class="math inline">\(\epsilon = 0.01\)</span>) together with a phase mismatch of 1° (<span class="math inline">\(\Delta \varphi \approx 0.0175\)</span>) yields an IRR of about 40 dB.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<ul>
+<li><strong>Error vector magnitude (EVM)</strong>: The <a href="https://en.wikipedia.org/wiki/Error_vector_magnitude">EVM</a> is a measure of the difference between the ideal transmitted signal and the received signal, expressed as a percentage of the signal’s magnitude. It quantifies the overall distortion in the received signal, including the effects of I/Q imbalance. Lower EVM values indicate better performance, with typical requirements ranging from 1% to 10% depending on the modulation scheme and application.</li>
+</ul>
+<aside class="notes">
+<p>The EVM (in rms) is defined as</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<p><span id="eq-evm-definition"><span class="math display">\[
+\text{EVM} = \frac{\sqrt{\frac{1}{N} \sum_{i=1}^{N} |s_{\mathrm{ideal},i} - s_{\mathrm{meas},i}|^2}}{\sqrt{\frac{1}{N} \sum_{i=1}^{N} |s_{\mathrm{ideal},i}|^2}}
+\tag{32}\]</span></span></p>
+<p><span class="math display">\[
+\text{EVM}|_\mathrm{dB} = 20 \cdot \log_{10}(\text{EVM}).
+\]</span></p>
+<aside class="notes">
+<p>where <span class="math inline">\(s_{\mathrm{ideal},i}\)</span> are the ideal transmitted symbols, <span class="math inline">\(s_{\mathrm{meas},i}\)</span> are the measured received symbols, and <span class="math inline">\(N\)</span> is the number of symbols. EVM is expressed either in percent or in dB using</p>
+<p>Note that the EVM (in dB) is always a negative number, with lower values indicating better performance. For example, an EVM of 1% (a very good number) corresponds to –40 dB, while an EVM of 10% corresponds to –20 dB. The SNR of the RF signal can be related to the EVM as</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<p><span class="math display">\[
+\text{SNR}|_\mathrm{dB} \approx -20 \cdot \log_{10}(\text{EVM}) = -\text{EVM}|_\mathrm{dB}.
+\]</span></p>
+<aside class="notes">
+<p><a href="#/fig-trx-image-explorer" class="quarto-xref">Figure&nbsp;35</a> brings the image problem of the super-heterodyne and low-IF receivers together with the I/Q imbalance. We can choose the IF and the side of the LO, see where the image lands and how much the image-reject filter removes, and then set <span class="math inline">\(\epsilon\)</span> and <span class="math inline">\(\Delta \varphi\)</span> to watch the IRR of the quadrature mixer add to the filter rejection. In a direct-conversion receiver, the same mismatch distorts the QPSK constellation and sets its EVM.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-trx-image-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-trx-image-explorer { padding: 0; background: none; }
+#irx-root { text-align: left; container-type: inline-size; }
+#irx-root .irx-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "rf" "if" "const" "readout"; }
+#irx-root .irx-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#irx-root .irx-controls label, #irx-root .irx-bl { margin: 0; }
+#irx-root .irx-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#irx-root .irx-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#irx-root .irx-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#irx-root .irx-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#irx-root .irx-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#irx-root .irx-rf { grid-area: rf; overflow-x: auto; }
+#irx-root .irx-if { grid-area: if; overflow-x: auto; }
+#irx-root .irx-rf svg, #irx-root .irx-if svg { min-width: 480px; }
+#irx-root .irx-const { grid-area: const; width: 100%; max-width: 340px; }
+#irx-root .irx-readout { grid-area: readout; font-size: 0.9em; }
+#irx-root .irx-readout p { margin: 0 0 0.3em; }
+#irx-root .irx-nw { white-space: nowrap; }
+#irx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#irx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#irx-root i + sub, #irx-root i + sup, #irx-root .irx-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#irx-root .irx-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#irx-root .irx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (min-width: 600px) {
+  #irx-root .irx-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls controls" "rf rf" "if if" "const readout"; }
+}
+/* Wide container (the slide): spectra and readout left, controls and constellation right */
+@container (min-width: 960px) {
+  #irx-root .irx-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "rf controls" "if const" "readout const"; align-items: start; }
+  #irx-root .irx-const { max-width: 330px; justify-self: center; }
+}
+@container (max-width: 575.98px) {
+  #irx-root .irx-controls { grid-template-columns: 1fr 5.5em; }
+  #irx-root .irx-controls label, #irx-root .irx-bl { grid-column: 1 / -1; margin-top: 0.3em; }
+  #irx-root .irx-btns { grid-column: 1 / -1; }
+}
+.reveal #irx-root { font-size: 17px; }
+.reveal #irx-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #irx-root .irx-grid { row-gap: 0.3em; }
+.reveal #irx-root .irx-rf svg, .reveal #irx-root .irx-if svg { min-width: 0; }
+.reveal #irx-root input, .reveal #irx-root button { font-size: 16px; }
+.reveal #irx-root .irx-readout p { margin-bottom: 0.15em; }
+</style>
+<div id="fig-trx-image-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-trx-image-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="irx-root">
+<div class="irx-grid">
+<div class="irx-controls"></div>
+<div class="irx-rf"></div>
+<div class="irx-if"></div>
+<div class="irx-const"></div>
+<div class="irx-readout"></div>
+</div>
+<p class="irx-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trx-image-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;35: Interactive image rejection with illustrative values: (a) RF spectrum and image-reject filter, (b) IF after the quadrature mixer, and (c) QPSK constellation in direct conversion, with IRR from <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;31</a> and EVM from <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;32</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Illustrative frequency plan, the chapter gives none: a 2 MHz channel at 2440 MHz, an image interferer 20 dB above it,
+  // and a Butterworth band-pass of 100 MHz bandwidth around f_RF as image-reject filter, whose stopband levels off at 60 dB
+  const FRF = 2440, BW = 2, PIM = 20, FB = 100, FLOOR = 60, TILT = 3;   // MHz, MHz, dB, MHz, dB, dB (half the slope of a channel top)
+  const SPANS = [10, 20, 50, 100, 200, 500, 1000, 2000], SPAN_IF = 2;   // half spans in MHz around f_RF and around f_IF
+  const LTOP = 40, LBOT = -80;                                          // level axes in dB
+  const root = document.getElementById("irx-root");
+  const TH = "\u202f", MINUS = "\u2212";                    // narrow no-break space before a unit, real minus sign
+  // The f_IF slider steps through two significant digits (2 to 99, then 100 to 500 in steps of 10), the number box takes any integer
+  const FIF = Array.from({length: 139}, (_, i) => i < 98 ? i + 2 : 100 + 10 * (i - 98));
+  const sliders = [
+    {k: "fif", label: "IF <i>f</i><sub>IF</sub> (MHz)", aria: "IF in MHz", unit: " MHz", lo: 2, hi: 500, step: 1, vals: FIF},
+    {k: "eps", label: "Amplitude mismatch <i>ϵ</i> (%)", aria: "Amplitude mismatch in percent", unit: " %", lo: -30, hi: 30, step: 0.1},
+    {k: "dphi", label: "Phase mismatch <span class=\"irx-tm\">Δ</span><i>φ</i> (°)", aria: "Phase mismatch in degrees", unit: "°", lo: -30, hi: 30, step: 0.1}
+  ];
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.step < 1 ? 1 : 0));
+  // A typed f_IF off the list puts the thumb on the list value below it, so a step up gives the next value above. A step down from
+  // such a value gives the one the thumb sits on, so that no key press skips a value or gets stuck at the end.
+  const pos = (c, v) => c.vals ? c.vals.reduce((b, x, i) => x <= v ? i : b, 0) : v;
+  const fromPos = (c, p, v) => !c.vals ? snap(c, p) : p === pos(c, v) - 1 && c.vals[p + 1] !== v ? c.vals[p + 1] : c.vals[p];
+  const st = {fif: 50, eps: 10, dphi: 5, high: false, n: 3, raw: false};
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const r1 = x => isFinite(x) ? Number(x.toFixed(1)) : x;    // dB values as printed
+  const dB = x => isFinite(x) ? `${num(x, 1)}${TH}dB` : "∞";
+
+  // Complex numbers {re, im}
+  const cx = (re, im) => ({re, im});
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const conj = a => cx(a.re, -a.im), abs2 = a => a.re * a.re + a.im * a.im;
+  const QPSK = [cx(1, 1), cx(-1, 1), cx(-1, -1), cx(1, -1)].map(z => cx(z.re / Math.SQRT2, z.im / Math.SQRT2));
+  // eq-evm-definition over the four symbols
+  const evm = pts => Math.sqrt(pts.reduce((a, y, i) => a + abs2(csub(QPSK[i], y)), 0) / QPSK.reduce((a, z) => a + abs2(z), 0));
+
+  // Attenuation in dB of a Butterworth band-pass with n resonators (low-pass prototype of order n) and the -3 dB bandwidth FB
+  // around FRF, from the low-pass to band-pass mapping, limited to the stopband floor
+  const atten = (f, n) => { const w = (f / FRF - FRF / f) * FRF / FB; return Math.min(10 * Math.log10(1 + Math.pow(w * w, n)), FLOOR); };
+  function model(s) {
+    const sg = s.high ? 1 : -1, flo = FRF + sg * s.fif, fim = FRF + 2 * sg * s.fif;
+    const g = 1 + s.eps / 100, ph = s.dphi * Math.PI / 180, c = Math.cos(ph);
+    // eq-irr-definition, exact and for small errors (Infinity without mismatch)
+    const irr = (1 + g * g + 2 * g * c) / (1 + g * g - 2 * g * c), irrA = 4 / (Math.pow(s.eps / 100, 2) + ph * ph);
+    // I path as reference, Q path with gain g and phase error ph: y_I = I, y_Q = g (Q cos ph - I sin ph), i.e., y = mu s + nu s*
+    const mu = cx((1 + g * c) / 2, -g * Math.sin(ph) / 2), nu = cx((1 - g * c) / 2, -g * Math.sin(ph) / 2);
+    const rx = QPSK.map(z => cadd(cmul(mu, z), cmul(nu, conj(z)))), eq = rx.map(y => cdiv(y, mu));
+    const A = r1(atten(fim, s.n)), irrDb = r1(10 * Math.log10(irr));
+    // Derived from the printed values, so that the printed sum adds up. The image left at the IF falls onto the wanted symbols
+    // as an error of 10^(-S/I/20) in EVM.
+    const sir = isFinite(irrDb) ? r1(A + irrDb - PIM) : Infinity;
+    return {flo, fim, A, irrDb, irrAdb: r1(10 * Math.log10(irrA)), sir, evmIm: Math.pow(10, -sir / 20), rx, eq, evmRx: evm(rx), evmEq: evm(eq)};
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b3540f", GRID = "#e6e6e6", DARK = "#595959", FS = 14;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, halo) =>
+    `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${FS}"` +
+    (halo ? ` stroke="white" stroke-width="4" paint-order="stroke"` : "") + `>${s}</text>`;
+  const poly = (p, col, w, extra) => `<polyline points="${p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${extra || ""}/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, sym: a symbol with an upright subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // A vertical arrow from ya to yb with its head at yb, left out when shorter than the head
+  const arrow = (x, ya, yb, col) => Math.abs(yb - ya) < 9 ? "" : line(x, ya, x, yb - Math.sign(yb - ya) * 6, col, 1.6) +
+    `<polygon points="${f1(x - 4)},${f1(yb - Math.sign(yb - ya) * 8)} ${f1(x + 4)},${f1(yb - Math.sign(yb - ya) * 8)} ${f1(x)},${f1(yb)}" fill="${col}"/>`;
+  // A channel of bandwidth BW at fc with the level L at its center and its top sloped by 2 TILT (dir 1: high at the lower edge),
+  // at least minW wide
+  function chan(fc, L, dir, xf, yl, yb, minW, attrs) {
+    let xa = xf(fc - BW / 2), xb = xf(fc + BW / 2);
+    if (xb - xa < minW) { const c = (xa + xb) / 2; xa = c - minW / 2; xb = c + minW / 2; }
+    return {xa, xb, svg: `<polygon points="${f1(xa)},${f1(yb)} ${f1(xa)},${f1(yl(L + dir * TILT))} ${f1(xb)},${f1(yl(L - dir * TILT))} ${f1(xb)},${f1(yb)}" ${attrs}/>`};
+  }
+  // Frame, level grid every 20 dB and frequency ticks (step >= minStep, labels clear of the axis title at the right)
+  function axes(X0, X1, Y0, Y1, xf, yl, fa, fb, minStep, id) {
+    let s = `<defs><clipPath id="${id}"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    for (let L = LBOT; L <= LTOP; L += 20) s += line(X0, yl(L), X1, yl(L), GRID) + text(X0 - 6, yl(L) + 5, (L < 0 ? MINUS : "") + Math.abs(L), "end");
+    const e = Math.floor(Math.log10(minStep)), step = [1, 2, 5, 10].map(c => c * Math.pow(10, e)).find(v => v >= minStep * (1 - 1e-9));
+    for (let k = Math.ceil(fa / step); k * step <= fb; k++) {
+      const x = xf(k * step);
+      if (x >= X0 + 18 && x <= X1 - 72) s += line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 18, String(Number((k * step).toPrecision(6))));
+    }
+    s += text(X1, Y1 + 18, `${mi("f")} (MHz)`, "end") + text(0, 0, "level (dB)", "middle").replace("<text", `<text transform="translate(14 ${f1((Y0 + Y1) / 2)}) rotate(-90)"`);
+    return s;
+  }
+  const frame = (X0, X1, Y0, Y1) => `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+  const fill = (col, op) => `fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.4"`;
+  const dashed = col => `fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 3"`;
+
+  const DESC_RF = "Spectrum at the receiver input on a linear frequency axis around the wanted channel, whose span switches in steps as the IF changes: " +
+    "the wanted channel in blue, the image interferer in orange, the LO as a black arrow, and the response of the image-reject filter as a gray curve, " +
+    "with the image after the filter as a dashed outline and an arrow for the filter rejection.";
+  const DESC_IF = "Band of 2 MHz on each side of the IF after the quadrature mixer: the wanted channel in blue, the image after the filter as a dashed orange outline, " +
+    "and the image that remains after the image rejection of the mixer in orange. Arrows on the right show the filter rejection and the IRR, " +
+    "a bracket on the left the signal-to-image ratio.";
+  const DESC_C = "QPSK constellation of a direct-conversion receiver with I to the right and Q upward: the ideal symbols as blue circles on a dashed square, the received symbols as black dots " +
+    "joined by a black outline, and orange error vectors from each ideal to its received symbol.";
+
+  function drawRF(m, s) {
+    const W = 600, H = 192, X0 = 52, X1 = 588, Y0 = 26, Y1 = 166, sg = s.high ? 1 : -1;
+    // Fixed spans, so that the filter stays put while the image walks out of the passband: the smallest that puts the image
+    // within 70 % of the half span
+    const span = SPANS.find(v => 2 * s.fif + BW / 2 <= 0.7 * v), fa = FRF - span, fb = FRF + span;
+    const xf = f => X0 + (f - fa) / (fb - fa) * (X1 - X0), yl = L => Y0 + (LTOP - L) / (LTOP - LBOT) * (Y1 - Y0);
+    let o = text(4, 13, "(a) RF input and image-reject filter", "start") + axes(X0, X1, Y0, Y1, xf, yl, fa, fb, 72 * (fb - fa) / (X1 - X0), "irx-clip-a");
+    const want = chan(FRF, 0, 1, xf, yl, Y1, 6, fill(BLUE, 0.3)), img = chan(m.fim, PIM, 1, xf, yl, Y1, 6, fill(ORANGE, 0.3));
+    const imgF = chan(m.fim, PIM - m.A, 1, xf, yl, Y1, 6, dashed(ORANGE));
+    const curve = Array.from({length: 401}, (_, i) => { const f = fa + (fb - fa) * i / 400; return [xf(f), yl(-atten(f, s.n))]; });
+    const xlo = xf(m.flo), yTip = yl(36);
+    o += `<g clip-path="url(#irx-clip-a)">${want.svg}${img.svg}${imgF.svg}${poly(curve, DARK, 1.6)}</g>` +
+         line(xlo, Y1, xlo, yTip + 7, "black", 1.6) + `<polygon points="${f1(xlo - 4.5)},${f1(yTip + 9)} ${f1(xlo + 4.5)},${f1(yTip + 9)} ${f1(xlo)},${f1(yTip)}" fill="black"/>`;
+    const xi = xf(m.fim), yA = Math.min(yl(PIM - m.A), Y1);
+    o += arrow(xi, yl(PIM), yA, DARK) + frame(X0, X1, Y0, Y1);
+    // Labels: the channels above their tops, f_LO beside the arrow tip on the side of the wanted channel, the rejection beside the
+    // image on the outer side and below the image label, the filter on the free side above the highest point of the curve under it
+    const yImg = yl(PIM + TILT) - 6;
+    o += text(xf(FRF), yl(TILT) - 6, "wanted", "middle", BLUE, true) + text(xi, yImg, "image", "middle", ORANGE, true) +
+         text(xlo - sg * 9, yTip + 12, sym("f", "LO"), sg < 0 ? "start" : "end", "black", true);
+    const yRej = Math.min(Math.max((yl(PIM) + yA) / 2 + 5, yImg + 17), Y1 - 4);
+    o += text(sg < 0 ? img.xa - 5 : img.xb + 5, yRej, `${m.A > 0 ? MINUS : ""}${dB(m.A)}`, sg < 0 ? "end" : "start", DARK, true);
+    const lab = `filter, ${s.n} resonator${s.n > 1 ? "s" : ""}`, xIn = sg < 0 ? X1 - 130 : X0 + 130;
+    const yF = Math.min(Math.max(yl(-atten(fa + (xIn - X0) / (X1 - X0) * (fb - fa), s.n)) - 6, Y0 + 16), Y1 - 5);
+    o += text(sg < 0 ? X1 - 4 : X0 + 4, yF, lab, sg < 0 ? "end" : "start", DARK, true);
+    return svg(W, H, `RF spectrum: wanted channel at ${FRF} MHz, LO at ${Math.round(m.flo)} MHz, image at ${Math.round(m.fim)} MHz, filter rejection at the image ${dB(m.A)}`, DESC_RF, o);
+  }
+
+  function drawIF(m, s) {
+    const W = 600, H = 192, X0 = 52, X1 = 588, Y0 = 26, Y1 = 166;
+    const fa = s.fif - SPAN_IF, fb = s.fif + SPAN_IF;
+    const xf = f => X0 + (f - fa) / (fb - fa) * (X1 - X0), yl = L => Y0 + (LTOP - L) / (LTOP - LBOT) * (Y1 - Y0);
+    const yc = L => Math.min(yl(L), Y1);                     // clamped to the bottom of the plot
+    // High-side injection inverts the wanted channel, the image is always the mirror of the wanted channel
+    const dW = s.high ? -1 : 1, Lres = isFinite(m.irrDb) ? PIM - m.A - m.irrDb : -Infinity;
+    let o = text(4, 13, "(b) IF: wanted (blue) and image (orange) at the same frequency", "start") + axes(X0, X1, Y0, Y1, xf, yl, fa, fb, 0.5, "irx-clip-b");
+    o += `<g clip-path="url(#irx-clip-b)">${chan(s.fif, 0, dW, xf, yl, Y1, 0, fill(BLUE, 0.3)).svg}${chan(s.fif, PIM - m.A, -dW, xf, yl, Y1, 0, dashed(ORANGE)).svg}` +
+         (isFinite(Lres) ? chan(s.fif, Lres, -dW, xf, yl, Y1, 0, fill(ORANGE, 0.45)).svg : "") + `</g>`;
+    // Right: the image level at RF (dotted), minus the filter rejection, minus the IRR. Left: the signal-to-image ratio.
+    const xr = xf(s.fif + 1.15), y20 = yl(PIM), yF = yc(PIM - m.A), yR = yc(Lres);
+    o += line(xr - 10, y20, xr + 10, y20, "black", 1.2, "2 2") + arrow(xr, y20, yF, DARK) + arrow(xr, yF, yR, ORANGE);
+    const xs = xf(s.fif - 1.15), y0 = yl(0);
+    o += line(xs, y0, xs, yR, "black", 1.2) + line(xs - 4, y0, xs + 4, y0, "black", 1.2) + line(xs - 4, yR, xs + 4, yR, "black", 1.2) + frame(X0, X1, Y0, Y1);
+    // Two labels on the right keep 17 px apart, inside the plot
+    const lim = y => Math.min(Math.max(y, Y0 + 15), Y1 - 4);
+    let ya = lim((y20 + yF) / 2 + 5), yb = lim((yF + yR) / 2 + 5);
+    if (yb - ya < 17) { const c = (ya + yb) / 2; ya = c - 8.5; yb = c + 8.5; if (ya < Y0 + 15) { ya = Y0 + 15; yb = ya + 17; } if (yb > Y1 - 4) { yb = Y1 - 4; ya = yb - 17; } }
+    o += text(xr + 14, ya, `filter ${dB(m.A)}`, "start", DARK, true) + text(xr + 14, yb, `IRR ${dB(m.irrDb)}`, "start", ORANGE, true) +
+         text(xs - 8, lim((y0 + yR) / 2 + 5), `S/I ${dB(m.sir)}`, "end", "black", true);
+    return svg(W, H, `IF spectrum around ${s.fif} MHz: image ${dB(m.A)} below its RF level after the filter and a further ${dB(m.irrDb)} after the mixer, ` +
+      `signal-to-image ratio ${dB(m.sir)}${s.high ? ", wanted channel spectrally inverted" : ""}`, DESC_IF, o);
+  }
+
+  function drawConst(m, s) {
+    const W = 300, H = 290, X0 = 44, X1 = 290, Y0 = 22, Y1 = 268, R = 1.5;
+    const xm = (X0 + X1) / 2, ym = (Y0 + Y1) / 2, k = (X1 - X0) / (2 * R), P = z => [xm + z.re * k, ym - z.im * k];
+    const pts = s.raw ? m.rx : m.eq, ring = a => [...a, a[0]].map(P);
+    let o = text(4, 15, `(c) QPSK, direct conversion (${sym("f", "IF")} = 0)`, "start");
+    for (const v of [-1, 1]) o += line(xm + v * k, Y0, xm + v * k, Y1, GRID) + line(X0, ym - v * k, X1, ym - v * k, GRID);
+    o += line(X0, ym, X1, ym, "#a6a6a6") + line(xm, Y0, xm, Y1, "#a6a6a6") +
+         `<circle cx="${f1(xm)}" cy="${f1(ym)}" r="${f1(k)}" fill="none" stroke="#a6a6a6" stroke-dasharray="2 3"/>` +
+         poly(ring(QPSK), "#8c8c8c", 1.2, ` stroke-dasharray="5 3"`) + poly(ring(pts), "black", 1.2);
+    // The error vectors on top of both symbols, so that the short ones of a small mismatch stay visible
+    o += QPSK.map(z => { const [x, y] = P(z); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="none" stroke="${BLUE}" stroke-width="1.5"/>`; }).join("") +
+         pts.map(z => { const [x, y] = P(z); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="3" fill="black"/>`; }).join("");
+    QPSK.forEach((z, i) => { const [xa, ya] = P(z), [xb, yb] = P(pts[i]); o += line(xa, ya, xb, yb, ORANGE, 2.5); });
+    o += frame(X0, X1, Y0, Y1);
+    for (const v of [-1, 0, 1]) { const l = (v < 0 ? MINUS : "") + Math.abs(v); o += text(xm + v * k, Y1 + 18, l) + text(X0 - 6, ym - v * k + 5, l, "end"); }
+    // I and Q at the ends of their axes, inside the frame and away from the ticks
+    o += text(X1 - 6, ym - 7, `<tspan ${TM} font-size="117%">I</tspan>`, "end") + text(xm + 7, Y0 + 16, `<tspan ${TM} font-size="117%">Q</tspan>`, "start");
+    const e = s.raw ? m.evmRx : m.evmEq;
+    return svg(W, H, `QPSK constellation of a direct-conversion receiver, ${s.raw ? "as received" : "equalized"}, EVM ${num(100 * e, 2)} percent`, DESC_C, o);
+  }
+
+  function readout(m, s) {
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, tm = t => `<span class="irx-tm">${t}</span>`, nw = t => `<span class="irx-nw">${t}</span>`;
+    const pct = e => `${num(100 * e, 2)}${TH}%`, evdB = e => e > 0 ? `${num(20 * Math.log10(e), 1)}${TH}dB` : `${MINUS}∞`;
+    return `<p>${sub("f", "LO")} = ${Math.round(m.flo)}${TH}MHz (${s.high ? "high" : "low"}-side), ${sub("f", "image")} = ${Math.round(m.fim)}${TH}MHz, ` +
+      `filter rejection <b>${dB(m.A)}</b></p>` +
+      `<p>IRR = <b>${dB(m.irrDb)}</b>, small-error approximation ${dB(m.irrAdb)}</p>` +
+      `<p>(b) at the IF: S/I = ${dB(m.A)} + ${dB(m.irrDb)} ${MINUS} ${PIM}${TH}dB = <b>${dB(m.sir)}</b>, EVM ${pct(m.evmIm)} from the image</p>` +
+      `<p>(c) direct conversion: EVM = ${nw(`${tm("|")}<i>ν</i>${tm("/")}<i>μ</i>${tm("|")}`)} = <b>${pct(m.evmEq)}</b> (${evdB(m.evmEq)}) equalized, ${pct(m.evmRx)} as received</p>`;
+  }
+
+  // Controls: the state holds the values, a range input shows its position (an index into FIF for f_IF)
+  const box = root.querySelector(".irx-controls");
+  const group = (attr, items) => `<div class="irx-btns" role="group" ${attr}>` +
+    items.map(([k, v, t]) => `<button type="button" data-${k}="${v}" aria-pressed="false">${t}</button>`).join("") + `</div>`;
+  const btns = (id, label, items) => `<span class="irx-bl" id="irx-${id}-l">${label}</span>` + group(`aria-labelledby="irx-${id}-l"`, items);
+  const slider = c => `<label for="irx-${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="irx-${c.k}" data-k="${c.k}" min="${c.vals ? 0 : c.lo}" max="${c.vals ? c.vals.length - 1 : c.hi}" step="${c.vals ? 1 : c.step}" value="${pos(c, st[c.k])}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${st[c.k]}" aria-label="${c.aria}">`;
+  box.innerHTML = slider(sliders[0]) + btns("inj", "LO injection", [["inj", "low", "low-side"], ["inj", "high", "high-side"]]) +
+    btns("ord", "Filter resonators <i>n</i>", [1, 2, 3, 4, 5].map(n => ["ord", n, String(n)])) + slider(sliders[1]) + slider(sliders[2]) +
+    btns("view", "Constellation", [["view", "eq", "equalized"], ["view", "raw", "as received"]]);
+  const ctl = k => sliders.find(c => c.k === k);
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    if (c) {
+      if (src.type === "range") st[c.k] = fromPos(c, +src.value, st[c.k]);
+      else if (Number.isFinite(parseFloat(src.value))) st[c.k] = snap(c, parseFloat(src.value));
+      else return;
+      if (src.type === "range") input(c.k, "number").value = st[c.k];
+      if (src.type !== "range" || c.vals) input(c.k, "range").value = pos(c, st[c.k]);
+    }
+    for (const c of sliders) input(c.k, "range").setAttribute("aria-valuetext", `${num(st[c.k], c.step < 1 ? 1 : 0)}${c.unit}`);
+    for (const b of root.querySelectorAll("button[data-inj]")) b.setAttribute("aria-pressed", String((b.dataset.inj === "high") === st.high));
+    for (const b of root.querySelectorAll("button[data-ord]")) b.setAttribute("aria-pressed", String(+b.dataset.ord === st.n));
+    for (const b of root.querySelectorAll("button[data-view]")) b.setAttribute("aria-pressed", String((b.dataset.view === "raw") === st.raw));
+    const m = model(st);
+    root.querySelector(".irx-rf").innerHTML = drawRF(m, st);
+    root.querySelector(".irx-if").innerHTML = drawIF(m, st);
+    root.querySelector(".irx-const").innerHTML = drawConst(m, st);
+    root.querySelector(".irx-readout").innerHTML = readout(m, st);
+    root.querySelector(".irx-live").textContent = `IF ${st.fif} MHz, ${st.high ? "high" : "low"}-side: image at ${Math.round(m.fim)} MHz, filter rejection ${dB(m.A)}, ` +
+      `IRR ${dB(m.irrDb)}, signal-to-image ratio ${dB(m.sir)}, direct-conversion EVM ${num(100 * m.evmEq, 2)} percent.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = st[ev.target.dataset.k]; });
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.inj) st.high = b.dataset.inj === "high";
+    if (b.dataset.ord) st.n = +b.dataset.ord;
+    if (b.dataset.view) st.raw = b.dataset.view === "raw";
+    update();
+  });
+  // The inputs and buttons handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && NAV.includes(ev.key)) || (ev.target.tagName === "BUTTON" && [" ", "Enter"].includes(ev.key))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+<aside class="notes">
+<p>The chapter gives no frequency plan, so the figure uses an illustrative one: a 2 MHz channel at <span class="math inline">\(f_\mathrm{RF} = 2440\,\text{MHz}\)</span>, an interferer 20 dB stronger at the image frequency, with <span class="math inline">\(f_\mathrm{LO} = f_\mathrm{RF} \mp f_\mathrm{IF}\)</span> and <span class="math inline">\(f_\mathrm{image} = f_\mathrm{RF} \mp 2 f_\mathrm{IF}\)</span> (upper sign: low-side injection), and as image-reject filter a Butterworth band-pass with <span class="math inline">\(n\)</span> resonators (low-pass prototype of order <span class="math inline">\(n\)</span>) and 100 MHz bandwidth around <span class="math inline">\(f_\mathrm{RF}\)</span>. Its attenuation is <span class="math inline">\(10 \log_{10}(1 + \Omega^{2n})\)</span> in dB with <span class="math inline">\(\Omega = (f/f_\mathrm{RF} - f_\mathrm{RF}/f)\, f_\mathrm{RF}/100\,\text{MHz}\)</span> <span class="citation" data-cites="Zverev_Filter_Synthesis">(<a href="#/references" role="doc-biblioref" onclick="">Zverev 1967</a>)</span>, limited to an illustrative floor of 60 dB, as real filters level off at some tens of dB. Levels are relative to the wanted channel.</p>
+<p>Panel (a) shows the wanted channel (blue), the image interferer (orange), the LO (arrow, height not to scale), and the filter (gray). The axis switches between fixed spans, so the filter stays put while the image walks out of its passband as <span class="math inline">\(f_\mathrm{IF}\)</span> grows. The dashed outline is the image after the filter, the number next to it the filter rejection.</p>
+<p>Panel (b) zooms into <span class="math inline">\(\pm 2\,\text{MHz}\)</span> around <span class="math inline">\(f_\mathrm{IF}\)</span> after a quadrature mixer (Hartley, Weaver, or a low-IF receiver with complex filtering), where wanted channel and image land on the same frequency. The dashed outline is the image after the filter alone, as a single mixer would deliver it, the orange area what remains after the IRR of <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;31</a>. The arrows on the right take the image from its level at RF (dotted) down by the filter rejection (gray) and the IRR (orange), and the bracket on the left is the signal-to-image ratio (S/I), added up from the printed values. The remaining image hits the wanted symbols as an error of <span class="math inline">\(10^{-(\mathrm{S/I})/20}\)</span> in EVM. The slopes of the tops show the spectral inversion, of the image with low-side and of the wanted channel with high-side injection.</p>
+<p>Panel (c) shows a direct-conversion receiver (<span class="math inline">\(f_\mathrm{IF} = 0\)</span>), where the image of the signal is the signal itself, mirrored, without the interferer of (b). With the I path as reference and the gain <span class="math inline">\(1 + \epsilon\)</span> and the phase error <span class="math inline">\(\Delta \varphi\)</span> in the Q path, <span class="math inline">\(s = I + jQ\)</span> is received as <span class="math inline">\(y_\mathrm{I} = I\)</span> and <span class="math inline">\(y_\mathrm{Q} = (1+\epsilon)(Q \cos\Delta\varphi - I \sin\Delta\varphi)\)</span>, so <span class="math inline">\(y = \mu s + \nu s^*\)</span> with <span class="math inline">\(\mu = [1 + (1+\epsilon)\, e^{-j\Delta\varphi}]/2\)</span> and <span class="math inline">\(\nu = [1 - (1+\epsilon)\, e^{j\Delta\varphi}]/2\)</span>, and <span class="math inline">\(|\mu|^2/|\nu|^2\)</span> equals the IRR of <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;31</a>. In the receiver of (b), <span class="math inline">\(\nu s^*\)</span> falls at <span class="math inline">\(-f_\mathrm{IF}\)</span> and is filtered away, and the interferer takes its place. Blue circles mark the ideal symbols on a dashed square inside the dotted unit circle, black dots the received ones joined by the black outline, and orange lines the error vectors. “Equalized” divides by <span class="math inline">\(\mu\)</span>, the common gain and rotation that an equalizer removes, so each error vector is <span class="math inline">\((\nu/\mu)\, s^*\)</span> and <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;32</a> gives <span class="math inline">\(\text{EVM} = |\nu/\mu| = \text{IRR}^{-1/2}\)</span>. “As received” keeps the common gain and rotation in the EVM. Because <span class="math inline">\(\nu \neq 0\)</span>, <span class="math inline">\(\epsilon\)</span> alone turns the square into a rectangle and <span class="math inline">\(\Delta \varphi\)</span> alone shears it into a parallelogram, while <span class="math inline">\(\mu\)</span> alone would only scale and turn it.</p>
+<p>In order to make the I/Q mismatch sufficiently small, the following techniques can be used:</p>
+<ul>
+<li>Careful layout and matching of the components in the I and Q paths to minimize gain and phase mismatches. This usually involves good layout techniques. Further, the LO I/Q generation should be done with high accuracy.</li>
+<li>Calibration techniques can be used to measure and compensate for I/Q imbalance. This can be done either in the analog domain (e.g., using variable gain amplifiers and phase shifters) or in the digital domain (e.g., using digital signal processing algorithms). Digital compensation is usually preferred, as it is more flexible and can adapt to changing conditions. A <a href="https://en.wikipedia.org/wiki/CORDIC">CORDIC</a> can be readily used for this purpose.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<ul>
+<li>Careful layout and matching of the I and Q paths, accurate LO I/Q generation</li>
+<li>Calibration in the analog domain (VGAs, phase shifters) or, preferably, the digital domain (e.g., <a href="https://en.wikipedia.org/wiki/CORDIC">CORDIC</a>)</li>
+</ul>
+</section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations, as in the image rejection explorer */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+#fig-trx-evm-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+.reveal #fig-trx-evm-explorer { padding: 0; background: none; }
+#qev-root { text-align: left; container-type: inline-size; }
+#qev-root .qev-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "const" "readout" "info"; }
+#qev-root .qev-col { display: contents; }
+#qev-root .qev-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#qev-root .qev-controls label, #qev-root .qev-bl { margin: 0; }
+#qev-root .qev-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#qev-root .qev-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#qev-root .qev-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#qev-root .qev-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#qev-root .qev-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#qev-root .qev-sep { grid-column: 1 / -1; margin-top: 0.2em; font-weight: bold; }
+#qev-root .qev-const { grid-area: const; width: 100%; max-width: 420px; justify-self: center; }
+#qev-root .qev-readout { grid-area: readout; font-size: 0.9em; }
+#qev-root .qev-readout p { margin: 0 0 0.3em; }
+#qev-root .qev-info { grid-area: info; margin: 0; font-size: 0.9em; }
+#qev-root .qev-readout table { border-collapse: collapse; width: 100%; margin: 0.2em 0 0.4em; }
+#qev-root .qev-readout th, #qev-root .qev-readout td { padding: 0.05em 0.4em; text-align: right; white-space: nowrap; border: none; }
+#qev-root .qev-readout th:first-child, #qev-root .qev-readout td:first-child { text-align: left; }
+#qev-root .qev-readout thead th { border-bottom: 1px solid #a6a6a6; font-weight: normal; }
+#qev-root .qev-readout thead th:last-child { text-align: left; }
+#qev-root .qev-readout tr.qev-sum td { border-top: 1px solid #a6a6a6; }
+#qev-root .qev-readout td.qev-barc { width: 35%; text-align: left; }
+#qev-root .qev-bar { display: block; height: 0.7em; background: #3c5f92; border-radius: 0.15em; }
+#qev-root .qev-ok { color: #2e7d32; font-weight: bold; }
+#qev-root .qev-bad { color: #b3540f; font-weight: bold; }
+#qev-root .qev-nw { white-space: nowrap; }
+#qev-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#qev-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#qev-root i + sub, #qev-root i + sup, #qev-root .qev-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#qev-root .qev-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+#qev-root .qev-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Wide container: controls and the slider conversions left, constellation and EVM table right */
+@container (min-width: 720px) {
+  #qev-root .qev-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  #qev-root .qev-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+}
+@container (max-width: 575.98px) {
+  #qev-root .qev-controls { grid-template-columns: 1fr 5.5em; }
+  #qev-root .qev-controls label, #qev-root .qev-bl { grid-column: 1 / -1; margin-top: 0.3em; }
+  #qev-root .qev-btns { grid-column: 1 / -1; }
+}
+.reveal #qev-root { font-size: 16px; }
+.reveal #qev-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #qev-root .qev-grid { row-gap: 0.2em; }
+.reveal #qev-root .qev-controls { row-gap: 0.1em; }
+.reveal #qev-root .qev-sep { display: none; }   /* no room for the group headings on a slide */
+.reveal #qev-root input, .reveal #qev-root button { font-size: 15px; }
+.reveal #qev-root input[type=range] { height: 1.1em; }
+.reveal #qev-root input[type=number] { padding: 0 0.3em; line-height: 1.2; }
+.reveal #qev-root .qev-btns button { padding: 0 0.6em; line-height: 1.3; }
+.reveal #qev-root .qev-readout p { margin-bottom: 0.1em; }
+.reveal #qev-root .qev-readout table { margin: 0 0 0.2em; }
+.reveal #qev-root .qev-readout th, .reveal #qev-root .qev-readout td { font-size: 14px; line-height: 1.15; padding: 0 0.4em; }
+.reveal #qev-root .qev-info { display: none; }   /* the conversions to IRR, jitter, Hz, and ns stay in the book */
+.reveal #qev-root .qev-const { max-width: 470px; }
+</style>
+<div id="fig-trx-evm-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-trx-evm-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="qev-root">
+<div class="qev-grid">
+<div class="qev-col">
+<div class="qev-controls"></div>
+<p class="qev-info"></p>
+</div>
+<div class="qev-col">
+<div class="qev-const"></div>
+<div class="qev-readout"></div>
+</div>
+</div>
+<p class="qev-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trx-evm-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;36: Interactive EVM of a QAM receiver with illustrative values: constellation of 4096 received symbols after a common gain and phase correction, and the EVM of <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;32</a> for all impairments together and for each alone, compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> of <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Illustrative numbers, the chapter gives none: a carrier at 2440 MHz, 10 MBd, and a burst of N symbols to evaluate
+  const N = 4096, F0 = 2440e6, RS = 10e6;
+  const root = document.getElementById("qev-root");
+  const TH = " ", MINUS = "−";
+  // Required Es/N0 for BER 1e-5 without coding, from tbl-modulation-snr
+  const MODS = [
+    {k: "bpsk", name: "BPSK", M: 2, req: 9.6}, {k: "qpsk", name: "QPSK", M: 4, req: 12.6}, {k: "16", name: "16-QAM", M: 16, req: 19.5},
+    {k: "64", name: "64-QAM", M: 64, req: 25.6}, {k: "256", name: "256-QAM", M: 256, req: 31.5}, {k: "1024", name: "1024-QAM", M: 1024, req: 37.5}
+  ];
+  const sliders = [
+    {k: "eps", grp: "I/Q imbalance", label: "Amplitude mismatch <i>ϵ</i> (%)", aria: "Amplitude mismatch in percent", unit: " %", lo: -10, hi: 10, step: 0.1, off: 0},
+    {k: "dphi", label: "Phase mismatch <span class=\"qev-tm\">Δ</span><i>φ</i> (°)", aria: "Phase mismatch in degrees", unit: "°", lo: -10, hi: 10, step: 0.1, off: 0},
+    {k: "pn", grp: "LO and carrier", label: "Phase noise, rms <i>σ</i><sub>φ</sub> (°)", aria: "Rms phase error from phase noise in degrees", unit: "°", lo: 0, hi: 10, step: 0.1, off: 0},
+    {k: "drift", label: "Carrier drift over burst (°)", aria: "Phase drift over the burst from a residual carrier offset in degrees", unit: "°", lo: 0, hi: 45, step: 0.5, off: 0},
+    {k: "ibo", grp: "Front-end nonlinearity", label: "Back-off from <i>P</i><sub>1dB</sub> (dB)", aria: "Back-off of the average input power from the 1 dB compression point in dB", unit: " dB", lo: 0, hi: 30, step: 0.5, off: 30},
+    {k: "ampm", label: "AM-PM at <i>P</i><sub>1dB</sub> (°)", aria: "AM-PM phase shift at the 1 dB compression point in degrees", unit: "°", lo: 0, hi: 20, step: 0.1, off: 0},
+    {k: "dc", grp: "Baseband and sampling", label: "dc offset (% of rms)", aria: "Dc offset in percent of the rms signal amplitude", unit: " %", lo: 0, hi: 20, step: 0.1, off: 0},
+    {k: "tau", label: "Timing error <i>τ</i><span class=\"qev-tm\">/</span><i>T</i><sub>s</sub> (%)", aria: "Sampling time error in percent of the symbol duration", unit: " %", lo: 0, hi: 50, step: 0.5, off: 0},
+    {k: "snr", label: "<i>E</i><sub>s</sub><span class=\"qev-tm\">/</span><i>N</i><sub>0</sub> (dB)", aria: "Symbol energy to noise density ratio in dB", unit: " dB", lo: 5, hi: 60, step: 0.5, off: 60}
+  ];
+  const ROLLS = [0.1, 0.22, 0.5, 1];
+  const DEF = {mod: "64", zoom: false, roll: 0.22, eps: 1, dphi: 1, pn: 0.5, drift: 0, ibo: 15, ampm: 3, dc: 0, tau: 0, snr: 40};
+  const st = Object.assign({}, DEF);
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.step < 1 ? 1 : 0));
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const pct = e => `${num(100 * e, e < 0.01 ? 3 : 2)}${TH}%`;
+  const edB = e => e > 0 ? `${num(20 * Math.log10(e), 1)}${TH}dB` : `${MINUS}∞`;
+
+  // Fixed random numbers, so that the symbols do not jump while a slider moves: a seeded generator (mulberry32),
+  // a shuffled symbol sequence that uses every constellation point equally often, and Gaussian numbers for noise and phase noise
+  const rng = (a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(20261202);
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+  const perm = Array.from({length: N}, (_, i) => i);
+  for (let i = N - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  const G1 = Float64Array.from({length: N}, gauss), G2 = Float64Array.from({length: N}, gauss), G3 = Float64Array.from({length: N}, gauss);
+
+  // Constellations with unit average power: BPSK on the I axis, square M-QAM on an L x L grid (QPSK is 4-QAM)
+  function constellation(M) {
+    if (M === 2) return {M, L: 2, norm: 1, re: [-1, 1], im: [0, 0], bpsk: true};
+    const L = Math.round(Math.sqrt(M)), norm = Math.sqrt(2 * (M - 1) / 3), re = [], im = [];
+    for (let m = 0; m < M; m++) { re.push((2 * (m % L) - L + 1) / norm); im.push((2 * Math.floor(m / L) - L + 1) / norm); }
+    return {M, L, norm, re, im, bpsk: false};
+  }
+  const CON = Object.fromEntries(MODS.map(d => [d.k, constellation(d.M)]));
+  // Nearest symbol: one slicer per axis (BPSK decides on I alone)
+  const slice = (C, v) => Math.min(Math.max(Math.round((v * C.norm + C.L - 1) / 2), 0), C.L - 1);
+  const decide = (C, x, y) => C.bpsk ? (x >= 0 ? 1 : 0) : slice(C, x) + C.L * slice(C, y);
+
+  // Third-order compression of eq-linearity-single-gain-fundamental with the input amplitude normalized to A_1dB = 1 (eq-p1db-amplitude):
+  // gain 1 - CC a^2, held at its maximum output beyond the turnover a^2 = 1/(3 CC), which lies 4.9 dB above P1dB
+  const CC = 1 - Math.pow(10, -1 / 20), AT2 = 1 / (3 * CC), AOUT = Math.sqrt(AT2) * (1 - CC * AT2);
+
+  // Raised-cosine pulse of the book (TX and RX root-raised-cosine filters together) with roll-off ro, t in symbol durations
+  const sinc = t => Math.abs(t) < 1e-9 ? 1 : Math.sin(Math.PI * t) / (Math.PI * t);
+  const rc = (t, ro) => { const x = 2 * ro * t; return Math.abs(1 - x * x) < 1e-9 ? Math.PI / 4 * sinc(1 / (2 * ro)) : sinc(t) * Math.cos(Math.PI * ro * t) / (1 - x * x); };
+  const KISI = 16;   // symbols on each side that the timing error lets into the sample
+
+  // The receiver chain for the parameters p: the symbols sampled a fraction tau of a symbol late, so that the tails of the
+  // raised-cosine pulses of the neighbors leak in (ISI); compression (AM-AM, unless p.amam is false) and AM-PM of the RF envelope;
+  // thermal noise; phase noise and carrier drift of the LO; I/Q imbalance of the quadrature mixer (I path as reference); dc offset
+  // at baseband. Then the common complex gain is estimated over the burst (least squares, data-aided) and divided out, as an EVM
+  // measurement does, and eq-evm-definition gives the EVM. The burst is taken as periodic for the ISI.
+  function run(C, p, keep) {
+    const A = Math.pow(10, -p.ibo / 20), sig = Math.sqrt(0.5 * Math.pow(10, -p.snr / 10)), kpm = p.ampm * Math.PI / 180;
+    const sp = p.pn * Math.PI / 180, dr = p.drift * Math.PI / 180, g = 1 + p.eps / 100, ph = p.dphi * Math.PI / 180;
+    const mr = (1 + g * Math.cos(ph)) / 2, mi = -g * Math.sin(ph) / 2, nr = (1 - g * Math.cos(ph)) / 2, ni = -g * Math.sin(ph) / 2;
+    const dc = p.dc / 100 / Math.SQRT2, tau = p.tau / 100;
+    const isi = tau > 0 ? Array.from({length: 2 * KISI + 1}, (_, i) => rc(i - KISI + tau, p.roll)) : null;
+    const zr = new Float64Array(N), zi = new Float64Array(N);
+    let ar = 0, ai = 0, den = 0;
+    for (let n = 0; n < N; n++) {
+      const m = perm[n] % C.M, sr = C.re[m], si = C.im[m];
+      let yr = sr, yi = si;
+      if (isi) {
+        yr = 0; yi = 0;
+        for (let j = -KISI; j <= KISI; j++) { const q = perm[(n - j + N) % N] % C.M, c = isi[j + KISI]; yr += c * C.re[q]; yi += c * C.im[q]; }
+      }
+      const a = Math.hypot(yr, yi) * A;
+      if (a > 0) {
+        const a2 = Math.min(a * a, AT2), f = p.amam === false ? 1 : (a * a < AT2 ? a * (1 - CC * a * a) : AOUT) / a;
+        const t = kpm * a2, c = Math.cos(t) * f, s = Math.sin(t) * f;
+        [yr, yi] = [yr * c - yi * s, yr * s + yi * c];
+      }
+      yr += sig * G1[n]; yi += sig * G2[n];
+      const th = sp * G3[n] + dr * (n / (N - 1) - 0.5), c = Math.cos(th), s = Math.sin(th);
+      const ur = yr * c - yi * s, ui = yr * s + yi * c;
+      zr[n] = mr * ur - mi * ui + nr * ur + ni * ui + dc;
+      zi[n] = mr * ui + mi * ur + ni * ur - nr * ui + dc;
+      ar += zr[n] * sr + zi[n] * si; ai += zi[n] * sr - zr[n] * si; den += sr * sr + si * si;
+    }
+    ar /= den; ai /= den;
+    const d2 = ar * ar + ai * ai;
+    let e2 = 0, errs = 0;
+    for (let n = 0; n < N; n++) {
+      const m = perm[n] % C.M, xr = (zr[n] * ar + zi[n] * ai) / d2, xi = (zi[n] * ar - zr[n] * ai) / d2;
+      e2 += (xr - C.re[m]) ** 2 + (xi - C.im[m]) ** 2;
+      if (decide(C, xr, xi) !== m) errs++;
+      if (keep) { zr[n] = xr; zi[n] = xi; }
+    }
+    return {evm: Math.sqrt(e2 / den), errs, xr: keep ? zr : null, xi: keep ? zi : null};
+  }
+  // OFF: the clean end of each slider (button "no impairments"); NONE: no compression and no noise at all, for the single impairments
+  const OFF = Object.fromEntries(sliders.map(c => [c.k, c.off])), NONE = Object.assign({}, OFF, {ibo: Infinity, snr: Infinity});
+  function model(s) {
+    const C = CON[s.mod], tot = run(C, s, true);
+    // Each impairment alone, with the same random numbers
+    const parts = [
+      {name: "I/Q imbalance", ks: ["eps", "dphi"]}, {name: "phase noise", ks: ["pn"]}, {name: "carrier drift", ks: ["drift"]},
+      {name: "compression (AM-AM)", ks: ["ibo"]}, {name: "AM-PM", ks: ["ibo", "ampm"], amam: false},
+      {name: "dc offset", ks: ["dc"]}, {name: "timing error (ISI)", ks: ["tau"]}, {name: "thermal noise", ks: ["snr"]}
+    ].map(q => Object.assign(q, run(C, Object.assign({}, NONE, {roll: s.roll, amam: q.amam}, Object.fromEntries(q.ks.map(k => [k, s[k]]))), false)));
+    const g = 1 + s.eps / 100, ph = s.dphi * Math.PI / 180;
+    const irr = (1 + g * g + 2 * g * Math.cos(ph)) / (1 + g * g - 2 * g * Math.cos(ph));
+    let papr = 0;
+    for (let m = 0; m < C.M; m++) papr = Math.max(papr, C.re[m] ** 2 + C.im[m] ** 2);
+    return {C, tot, parts, rss: Math.sqrt(parts.reduce((a, q) => a + q.evm * q.evm, 0)), irrDb: 10 * Math.log10(irr), paprDb: 10 * Math.log10(papr)};
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b3540f", GRID = "#e6e6e6", AX = "#a6a6a6", FS = 14;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${FS}">${s}</text>`;
+  const TM = `font-family="'Fig TeX Main', serif"`;
+  const DESC = "Constellation diagram with I to the right and Q upward: decision boundaries as light gray lines, the received symbols as black dots, " +
+    "symbols that the slicer decides wrongly as orange dots, and the ideal symbols as blue circles.";
+
+  function drawConst(m, s) {
+    const W = 420, H = 420, X0 = 46, X1 = 410, Y0 = 26, Y1 = 390, C = m.C, sp = 2 / C.norm, pk = (C.L - 1) / C.norm;
+    // Full view, or the corner of the constellation where compression and rotation hurt most
+    let cx = 0, cy = 0, h = 1.5;
+    if (s.zoom) {
+      if (C.bpsk) { cx = 1; h = 0.6; }
+      else if (C.M === 4) { cx = cy = pk; h = 0.6; }
+      else { cx = cy = pk - 1.5 * sp; h = 2.5 * sp; }
+    }
+    const k = (X1 - X0) / (2 * h), P = (x, y) => [X0 + (x - cx + h) * k, Y0 + (cy + h - y) * k];
+    let o = text(4, 16, `${MODS.find(d => d.k === s.mod).name}, ${N} symbols${s.zoom ? ", corner" : ""}`, "start");
+    o += `<defs><clipPath id="qev-clip"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs><g clip-path="url(#qev-clip)">`;
+    // Decision boundaries halfway between the levels of each axis
+    const bnd = C.bpsk ? [0] : Array.from({length: C.L - 1}, (_, i) => (2 * i - C.L + 2) / C.norm);
+    for (const b of bnd) { const [x] = P(b, 0); o += line(x, Y0, x, Y1, GRID, 1); }
+    if (!C.bpsk) for (const b of bnd) { const [, y] = P(0, b); o += line(X0, y, X1, y, GRID, 1); }
+    const [x0, y0] = P(0, 0);
+    o += line(X0, y0, X1, y0, AX) + line(x0, Y0, x0, Y1, AX);
+    // Received symbols as round caps of zero-length strokes, one path for the right and one for the wrong decisions
+    const rDot = Math.max(0.9, Math.min(2.6, 0.18 * sp * k)) * (s.zoom ? 1.5 : 1);
+    let good = "", bad = "";
+    for (let n = 0; n < N; n++) {
+      const [x, y] = P(m.tot.xr[n], m.tot.xi[n]);
+      if (x < X0 - 5 || x > X1 + 5 || y < Y0 - 5 || y > Y1 + 5) continue;
+      const seg = `M${f1(x)} ${f1(y)}h0`;
+      if (decide(C, m.tot.xr[n], m.tot.xi[n]) !== perm[n] % C.M) bad += seg; else good += seg;
+    }
+    const dots = (d, col, op) => d ? `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${f1(2 * rDot)}" stroke-linecap="round"/>` : "";
+    o += dots(good, "black", 0.5) + dots(bad, ORANGE, 1);
+    const rIdeal = Math.max(2, Math.min(5, 0.3 * sp * k));
+    for (let i = 0; i < C.M; i++) {
+      const [x, y] = P(C.re[i], C.im[i]);
+      if (x > X0 - 6 && x < X1 + 6 && y > Y0 - 6 && y < Y1 + 6)
+        o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rIdeal)}" fill="none" stroke="${BLUE}" stroke-width="${C.M > 256 && !s.zoom ? 1 : 1.5}"/>`;
+    }
+    o += `</g><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    // Ticks: -1, 0, 1 in the full view, a 1-2-5 step in the corner
+    const raw = 2 * h / 4, e = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map(c => c * e).find(v => v >= raw * 0.999);
+    const dig = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    for (let t = Math.ceil((cx - h) / step) * step; t <= cx + h + 1e-9; t += step) { const [x] = P(t, 0); o += line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 18, num(t, dig)); }
+    for (let t = Math.ceil((cy - h) / step) * step; t <= cy + h + 1e-9; t += step) { const [, y] = P(0, t); o += line(X0 - 4, y, X0, y, "black") + text(X0 - 6, y + 5, num(t, dig), "end"); }
+    o += text(X1, Y1 + 18 + 14, `<tspan ${TM} font-size="117%">I</tspan>`, "end") + text(12, Y0 + 12, `<tspan ${TM} font-size="117%">Q</tspan>`, "start");
+    return `<svg viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Constellation of ${MODS.find(d => d.k === s.mod).name}, EVM ${num(100 * m.tot.evm, 2)} percent, ${m.tot.errs} symbol errors" ` +
+      `style="width: 100%; height: auto; display: block;"><desc>${DESC}</desc><rect x="0" y="0" width="${W}" height="${H + 14}" fill="white"/>${o}</svg>`;
+  }
+
+  function readout(m, s) {
+    const mod = MODS.find(d => d.k === s.mod), snrEq = -20 * Math.log10(m.tot.evm), margin = snrEq - mod.req;
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="qev-nw">${t}</span>`;
+    const tot2 = m.parts.reduce((a, q) => a + q.evm * q.evm, 0);
+    const rows = m.parts.map(q => `<tr><td>${q.name}</td><td>${pct(q.evm)}</td><td>${edB(q.evm)}</td>` +
+      `<td class="qev-barc"><span class="qev-bar" style="width: ${tot2 > 0 ? (100 * q.evm * q.evm / tot2).toFixed(1) : 0}%"></span></td></tr>`).join("");
+    return `<p><b>EVM = ${pct(m.tot.evm)}</b> (${edB(m.tot.evm)}), so ${nw(`SNR ≈ ${num(snrEq, 1)}${TH}dB`)}; ${mod.name} needs ${nw(`${sub("E", "s")}/${sub("N", "0")} = ${mod.req}${TH}dB`)} ` +
+      `for BER 10<sup>${MINUS}5</sup>: <span class="${margin >= 0 ? "qev-ok" : "qev-bad"}">${margin >= 0 ? "margin" : "short by"} ${num(Math.abs(margin), 1)}${TH}dB</span>; ` +
+      `${nw(`symbol errors: ${m.tot.errs} of ${N}`)}${m.tot.errs ? " (orange)" : ""}</p>` +
+      `<table><thead><tr><th>impairment alone</th><th>EVM</th><th></th><th>share</th></tr></thead><tbody>${rows}` +
+      `<tr class="qev-sum"><td>root sum of squares</td><td>${pct(m.rss)}</td><td>${edB(m.rss)}</td><td></td></tr>` +
+      `<tr><td><b>all together</b></td><td><b>${pct(m.tot.evm)}</b></td><td><b>${edB(m.tot.evm)}</b></td><td></td></tr></tbody></table>`;
+  }
+  // What the slider values mean elsewhere in the book: the IRR, the integrated phase noise and jitter, the carrier offset
+  function info(m, s) {
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="qev-nw">${t}</span>`;
+    const sig = s.pn * Math.PI / 180, ipn = sig > 0 ? `${num(20 * Math.log10(sig), 1)}${TH}dBc` : `${MINUS}∞`;
+    const df = s.drift / 360 / (N / RS);
+    return `IRR = ${isFinite(m.irrDb) ? `${num(m.irrDb, 1)}${TH}dB` : "∞"}; ${sub("σ", "φ")} = ${num(sig * 1000, 1)}${TH}mrad, i.e., ` +
+      `${nw(`integrated phase noise ${ipn}`)} or ${nw(`${num(sig / (2 * Math.PI * F0) * 1e12, 2)}${TH}ps`)} jitter at ${F0 / 1e6}${TH}MHz; ` +
+      `drift ${nw(`= ${num(df, 1)}${TH}Hz`)} offset over ${N} symbols at ${RS / 1e6}${TH}MBd; ` +
+      `peak symbol ${num(Math.abs(s.ibo - m.paprDb), 1)}${TH}dB ${s.ibo >= m.paprDb ? "below" : "above"} ${sub("P", "1dB")} (PAPR ${num(m.paprDb, 1)}${TH}dB), ` +
+      `turned by ${num(s.ampm * Math.min(Math.pow(10, (m.paprDb - s.ibo) / 10), AT2), 2)}° from AM-PM; ` +
+      `${nw(`timing error ${num(s.tau / 100 / RS * 1e9, 1)}${TH}ns`)} with roll-off <i>α</i> = ${s.roll}`;
+  }
+
+  // Controls
+  const box = root.querySelector(".qev-controls");
+  const btn = (attr, val, t) => `<button type="button" data-${attr}="${val}" aria-pressed="false">${t}</button>`;
+  const btns = (id, label, html) => `<span class="qev-bl" id="qev-${id}-l">${label}</span><div class="qev-btns" role="group" aria-labelledby="qev-${id}-l">${html}</div>`;
+  const slider = c => (c.grp ? `<span class="qev-sep">${c.grp}</span>` : "") + `<label for="qev-${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="qev-${c.k}" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${st[c.k]}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${st[c.k]}" aria-label="${c.aria}">`;
+  box.innerHTML = btns("mod", "Modulation", MODS.map(d => btn("mod", d.k, d.name)).join("")) +
+    btns("view", "View", btn("view", "full", "full") + btn("view", "zoom", "corner")) +
+    sliders.map(c => slider(c) + (c.k === "tau" ? btns("roll", "Roll-off <i>α</i>", ROLLS.map(r => btn("roll", r, String(r))).join("")) : "")).join("") +
+    btns("set", "Settings", `<button type="button" data-set="def">defaults</button><button type="button" data-set="ideal">no impairments</button>`);
+  const ctl = k => sliders.find(c => c.k === k);
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    if (c) {
+      if (Number.isFinite(parseFloat(src.value))) st[c.k] = snap(c, parseFloat(src.value));
+      else return;
+      input(c.k, src.type === "range" ? "number" : "range").value = st[c.k];
+    }
+    for (const c of sliders) input(c.k, "range").setAttribute("aria-valuetext", `${num(st[c.k], c.step < 1 ? 1 : 0)}${c.unit}`);
+    for (const b of root.querySelectorAll("button[data-mod]")) b.setAttribute("aria-pressed", String(b.dataset.mod === st.mod));
+    for (const b of root.querySelectorAll("button[data-view]")) b.setAttribute("aria-pressed", String((b.dataset.view === "zoom") === st.zoom));
+    for (const b of root.querySelectorAll("button[data-roll]")) b.setAttribute("aria-pressed", String(+b.dataset.roll === st.roll));
+    const m = model(st);
+    root.querySelector(".qev-const").innerHTML = drawConst(m, st);
+    root.querySelector(".qev-readout").innerHTML = readout(m, st);
+    root.querySelector(".qev-info").innerHTML = info(m, st);
+    const mod = MODS.find(d => d.k === st.mod);
+    root.querySelector(".qev-live").textContent = `${mod.name}: EVM ${num(100 * m.tot.evm, 2)} percent, ${num(20 * Math.log10(m.tot.evm), 1)} dB, ` +
+      `${m.tot.errs} symbol errors of ${N}.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = st[ev.target.dataset.k]; });
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.mod) st.mod = b.dataset.mod;
+    if (b.dataset.view) st.zoom = b.dataset.view === "zoom";
+    if (b.dataset.roll) st.roll = +b.dataset.roll;
+    if (b.dataset.set) {
+      Object.assign(st, b.dataset.set === "def" ? DEF : OFF, {mod: st.mod, zoom: st.zoom});
+      for (const c of sliders) { input(c.k, "range").value = st[c.k]; input(c.k, "number").value = st[c.k]; }
+    }
+    update();
+  });
+  // In the reveal.js deck, the keys of inputs and buttons must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && NAV.includes(ev.key)) || (ev.target.tagName === "BUTTON" && [" ", "Enter"].includes(ev.key))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+<aside class="notes">
+<p>A final note on EVM: EVM is not only affected by I/Q imbalance, but also by other impairments like phase noise, nonlinearities, and noise in general. Therefore, EVM is a more comprehensive measure of the overall performance of a communication system, and often used to quantify the overall system performance in terms of SNR.</p>
+<p><a href="#/fig-trx-evm-explorer" class="quarto-xref">Figure&nbsp;36</a> puts these impairments of a direct-conversion receiver side by side, for modulations from BPSK up to 1024-QAM: the I/Q imbalance of <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;31</a>, the phase noise of the LO as the rms phase error that follows from <a href="../rfic.html#eq-jitter-phase-noise">Equation&nbsp;60</a>, a residual carrier frequency offset that lets the constellation drift over a burst, compression and AM-PM conversion of the front end with the <span class="math inline">\(P_\mathrm{1dB}\)</span> of <a href="../rfic.html#eq-p1db-amplitude">Equation&nbsp;9</a>, a dc offset from LO self-mixing (see <a href="#/sec-trx-direct-conversion" class="quarto-xref">Section&nbsp;3.1</a>), a symbol timing error that lets the raised-cosine pulses of <a href="../rfic.html#sec-fundamentals-pulse-shaping">Section&nbsp;2.5</a> interfere, and thermal noise as <span class="math inline">\(E_\mathrm{s}/N_0\)</span>. The EVM of <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;32</a> is given for each impairment alone and for all together, and with <span class="math inline">\(\text{SNR} \approx -\text{EVM}|_\mathrm{dB}\)</span> it is compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> that <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a> requires. The same impairment that leaves a QPSK link with plenty of margin can make 256-QAM or 1024-QAM fail, because each step to the next QAM order shrinks the distance between the symbols roughly by half.</p>
+<p>The chapter gives no numbers for a link, so the figure uses illustrative ones: a carrier at 2440 MHz, 10 MBd, and a burst of 4096 symbols, in which every point of the constellation appears equally often. The random numbers are fixed, so the symbols move smoothly with the sliders. The constellations have unit average power, and the impairments act in the order of a direct-conversion receiver:</p>
+<ul>
+<li><strong>Timing error</strong>: the receiver samples a fraction <span class="math inline">\(\tau/T_\mathrm{s}\)</span> of a symbol away from the ideal instant. The TX and RX root-raised-cosine filters together form the raised-cosine pulse <span class="math inline">\(p(t)\)</span> of <a href="../rfic.html#sec-fundamentals-pulse-shaping">Section&nbsp;2.5</a>, which is zero at all other symbol instants only when sampled at the right time. With the error, each sample becomes <span class="math inline">\(\sum_k s_{n-k}\, p[(k + \tau/T_\mathrm{s})\, T_\mathrm{s}]\)</span>, summed over 16 neighbors on each side: the wanted symbol shrinks by <span class="math inline">\(p(\tau)\)</span>, which the gain correction removes, and the tails of the neighbors add intersymbol interference (ISI). A small roll-off <span class="math inline">\(\alpha\)</span> saves bandwidth but has longer tails (<a href="../rfic.html#fig-raised-cosine-pulse">Figure&nbsp;20</a>), so the same timing error costs more EVM.</li>
+<li><strong>Compression</strong> of the RF front end, from the third-order model of <a href="../rfic.html#eq-linearity-single-gain-fundamental">Equation&nbsp;8</a> with <span class="math inline">\(\alpha_5 = 0\)</span>, scaled to the 1-dB compression point of <a href="../rfic.html#eq-p1db-amplitude">Equation&nbsp;9</a> and held at its maximum output beyond the turnover 4.9 dB above <span class="math inline">\(P_\mathrm{1dB}\)</span>. The slider sets the average input power below <span class="math inline">\(P_\mathrm{1dB}\)</span>. The outer symbols of a high-order QAM, up to 4.5 dB above the average for 1024-QAM, are squeezed toward the center, while the inner ones stay put.</li>
+<li><strong>AM-PM conversion</strong> of the same front end, a phase shift that grows with the envelope, <span class="math inline">\(\varphi(r) = \varphi_\mathrm{1dB}\, (r/A_\mathrm{1dB})^2\)</span>, i.e., the small-signal form of the AM/PM part of the Saleh model in <a href="../rfic.html#sec-poweramp-nonlinearity">Section&nbsp;8.2</a> (a complex <span class="math inline">\(\alpha_3\)</span> in <a href="../rfic.html#eq-linearity-single-gain-fundamental">Equation&nbsp;8</a> has the same effect), held at its turnover value like the compression. The slider sets <span class="math inline">\(\varphi_\mathrm{1dB}\)</span>, the back-off slider the envelope. The outer rings of the constellation turn further than the inner ones, and the gain correction removes only the average rotation, so the constellation twists. The table shows AM-PM alone, without compression.</li>
+<li><strong>Thermal noise</strong> as <span class="math inline">\(E_\mathrm{s}/N_0\)</span> with complex Gaussian noise, which alone gives <span class="math inline">\(\text{EVM} = (E_\mathrm{s}/N_0)^{-1/2}\)</span>.</li>
+<li><strong>Phase noise</strong> of the LO as a Gaussian phase error with the rms value <span class="math inline">\(\sigma_\varphi\)</span> for each symbol, which turns every symbol around the origin, so the outer symbols smear along arcs. Following <a href="../rfic.html#eq-jitter-phase-noise">Equation&nbsp;60</a>, <span class="math inline">\(\sigma_\varphi = 2 \pi f_0 \sigma_\mathrm{a} = \sqrt{2 \int \mathcal{L}\left\{f\right\}\, df}\)</span> over the offsets that the receiver does not track, and alone it gives <span class="math inline">\(\text{EVM} \approx \sigma_\varphi\)</span> in radians. Slow phase noise inside the bandwidth of a phase tracking loop would be removed and is not part of <span class="math inline">\(\sigma_\varphi\)</span>.</li>
+<li><strong>Carrier drift</strong>: a residual carrier frequency offset <span class="math inline">\(\Delta f\)</span> that turns the constellation by <span class="math inline">\(2 \pi \Delta f\, N T_\mathrm{s}\)</span> over the burst. The common gain and phase correction removes the average rotation, so the symbols spread over <span class="math inline">\(\pm\)</span> half the drift, which alone gives <span class="math inline">\(\text{EVM} \approx \Delta\varphi_\mathrm{drift}/\sqrt{12}\)</span>.</li>
+<li><strong>I/Q imbalance</strong> of the quadrature mixer with the I path as reference, <span class="math inline">\(y = \mu s + \nu s^*\)</span> as in <a href="#/fig-trx-image-explorer" class="quarto-xref">Figure&nbsp;35</a>, which alone gives <span class="math inline">\(\text{EVM} = |\nu/\mu| = \text{IRR}^{-1/2}\)</span> from <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;31</a>. BPSK is the exception: its symbols lie on the I axis, so <span class="math inline">\(s^* = s\)</span>, and the imbalance becomes the common gain <span class="math inline">\(\mu + \nu\)</span>, which the correction removes.</li>
+<li><strong>dc offset</strong> from LO self-mixing or IM2, equal in I and Q, which shifts all symbols by the same vector and alone gives an EVM equal to its size relative to the rms signal amplitude.</li>
+</ul>
+<p>The receiver then estimates the common complex gain over the burst by least squares and divides it out, as an EVM measurement does, and the EVM follows from <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;32</a>. The table repeats this with each impairment alone. For independent impairments, the error powers add, so the total EVM is close to the root sum of squares of the single values, and the bars show the share of each impairment in the error power. The slicer decides each received symbol for the nearest point of the constellation, and wrong decisions show in orange. The equivalent SNR <span class="math inline">\(\approx -\text{EVM}|_\mathrm{dB}\)</span> is compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> of <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a> for a BER of <span class="math inline">\(10^{-5}\)</span> without coding. This comparison assumes Gaussian errors; the deterministic errors of I/Q imbalance, dc offset, or compression have bounded tails and cause fewer symbol errors at the same EVM, while compression hits the outer symbols hardest.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="references" class="slide level3 unnumbered smaller scrollable">
+<h3>References</h3>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Fulde.2017" class="csl-entry" role="listitem">
+Fulde, Michael, Alexander Belitzer, Zdravko Boos, et al. 2017. <span>“13.2 a Digital Multimode Polar Transmitter Supporting 40MHz <span>LTE</span> Carrier Aggregation in 28nm <span>CMOS</span>.”</span> <em>2017 <span>IEEE</span> International Solid-State Circuits Conference (<span>ISSCC</span>)</em>, February, 218–19. <a href="https://doi.org/10.1109/isscc.2017.7870339">https://doi.org/10.1109/isscc.2017.7870339</a>.
+</div>
+<div id="ref-Gebhard.2019" class="csl-entry" role="listitem">
+Gebhard, Andreas, Oliver Lang, Michael Lunglmayr, et al. 2019. <span>“A Robust Nonlinear <span>RLS</span> Type Adaptive Filter for Second-Order-Intermodulation Distortion Cancellation in <span>FDD</span> <span>LTE</span> and <span>5G</span> Direct Conversion Transceivers.”</span> <em><span>IEEE</span> Transactions on Microwave Theory and Techniques</em> 67 (5): 1946–61. <a href="https://doi.org/10.1109/tmtt.2019.2896513">https://doi.org/10.1109/tmtt.2019.2896513</a>.
+</div>
+<div id="ref-Martin.2004" class="csl-entry" role="listitem">
+Martin, Kenneth W. 2004. <span>“Complex Signal Processing Is Not Complex.”</span> <em><span>IEEE</span> Transactions on Circuits and Systems—I: Regular Papers</em> 51 (9): 1823–36. <a href="https://doi.org/10.1109/tcsi.2004.834522">https://doi.org/10.1109/tcsi.2004.834522</a>.
+</div>
+<div id="ref-Molisch_Wireless_Communications" class="csl-entry" role="listitem">
+Molisch, Andreas F. 2022. <em>Wireless Communications: From Fundamentals to Beyond 5G</em>. 3rd edition. Wiley-IEEE Press.
+</div>
+<div id="ref-Razavi_RFIC" class="csl-entry" role="listitem">
+Razavi, Behzad. 2011. <em>RF Microelectronics</em>. 2nd edition. Pearson.
+</div>
+<div id="ref-Sadjina.2020" class="csl-entry" role="listitem">
+Sadjina, Silvester, Christian Motz, Thomas Paireder, Mario Huemer, and Harald Pretl. 2020. <span>“<span class="nocase">A Survey of Self-Interference in LTE-Advanced and 5G New Radio Wireless Transceivers</span>.”</span> <em>IEEE Transactions on Microwave Theory and Techniques</em> 68 (3): 1118–31. <a href="https://doi.org/10.1109/TMTT.2019.2951166">https://doi.org/10.1109/TMTT.2019.2951166</a>.
+</div>
+<div id="ref-Schaumann_Analog_Filters" class="csl-entry" role="listitem">
+Schaumann, Rolf, Haiqiao Xiao, and Mac E. Van Valkenburg. 2009. <em><span class="nocase">Design of Analog Filters</span></em>. Second. Oxford University Press.
+</div>
+<div id="ref-Sklar_Digital_Communications" class="csl-entry" role="listitem">
+Sklar, Bernard, and Fredric J. Harris. 2020. <em>Digital Communications: Fundamentals and Applications</em>. 3rd edition. Pearson.
+</div>
+<div id="ref-Zverev_Filter_Synthesis" class="csl-entry" role="listitem">
+Zverev, Anatol I. 1967. <em><span class="nocase">Handbook of Filter Synthesis</span></em>. John Wiley &amp; Sons.
+</div>
+</div>
+</section>
+<section class="slide level3 unnumbered">
+<h3>References</h3>
+
+</section>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p><a href="../rfic.html#sec-trx">RFIC lecture notes</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu","numbers":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
